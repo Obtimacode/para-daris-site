@@ -1,0 +1,845 @@
+import React, { useState, useEffect } from "react";
+import { createRoot } from "react-dom/client";
+import "@fontsource-variable/plus-jakarta-sans";
+import "./style.css";
+import "./editorial.css";
+import { Atmosphere, useGallery, usePanel, scrollBehavior } from "./Glass";
+import { Atelier, Services, Benefits } from "./Atelier";
+import { Eye, Check, MapPin } from "lucide-react";
+import { products, categories } from "./data/products";
+import {
+  Truck,
+  Heart,
+  ShoppingBag,
+  Search,
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  ShieldCheck,
+  Banknote,
+  Headset,
+  Tags,
+  X,
+  Plus,
+  Minus,
+  Trash2,
+  CheckCircle,
+  Phone,
+  Clock,
+  MessageCircle,
+  Menu,
+  Sparkles,
+  LayoutGrid,
+} from "lucide-react";
+
+const money = (n) =>
+  n.toLocaleString("fr-MA", { maximumFractionDigits: 2 }) + " DH";
+const wa = "https://wa.me/212600000000";
+const slides = [
+  [
+    "L’art du soin,",
+    "au quotidien.",
+    "Retrouvez vos soins préférés parmi les grandes marques de parapharmacie.",
+    "Découvrir la boutique",
+    "all",
+  ],
+  [
+    "Votre peau",
+    "sous le soleil",
+    "Choisissez la protection solaire qui convient à votre peau.",
+    "Voir les solaires",
+    2,
+  ],
+  [
+    "Vos essentiels",
+    "à prix doux",
+    "Profitez de nos offres sur une sélection de soins du quotidien.",
+    "Voir les offres",
+    "sale",
+  ],
+];
+function useSaved(key, initial) {
+  const [value, set] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem(key)) ?? initial;
+    } catch {
+      return initial;
+    }
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {}
+  }, [value]);
+  return [value, set];
+}
+function Logo() {
+  return (
+    <img
+      className="logo"
+      src="/logo.svg?v=2"
+      alt="Daris Parapharmacie"
+      width="160"
+      height="75"
+    />
+  );
+}
+function Modal({ close, drawer, children, modalRef: ref }) {
+  useEffect(() => {
+    const d = ref.current;
+    d.showModal();
+    document.body.style.overflow = "hidden";
+    return () => {
+      d.close();
+      document.body.style.overflow = "";
+    };
+  }, []);
+  return (
+    <dialog
+      ref={ref}
+      className={drawer ? "drawer" : ""}
+      onCancel={(e) => {
+        e.preventDefault();
+        close();
+      }}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) close();
+      }}
+    >
+      <div className="inside">
+        <button className="close" aria-label="Fermer" onClick={close}>
+          <X />
+        </button>
+        {children}
+      </div>
+    </dialog>
+  );
+}
+function Quantity({ n, set }) {
+  return (
+    <div className="qty">
+      <button aria-label="Augmenter la quantité" onClick={() => set(n + 1)}>
+        <Plus />
+      </button>
+      {n}
+      <button
+        aria-label="Réduire la quantité"
+        disabled={n <= 1}
+        onClick={() => set(n - 1)}
+      >
+        <Minus />
+      </button>
+    </div>
+  );
+}
+function Price({ p }) {
+  return (
+    <div className="price">
+      {money(p.price)} {!!p.old && <del>{money(p.old)}</del>}
+    </div>
+  );
+}
+function Checkout({ items, total, discount, subtotal, complete }) {
+  const [other, set] = useState(false);
+  function submit(e) {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.currentTarget));
+    const id =
+      "PD-" +
+      crypto
+        .getRandomValues(new Uint32Array(1))[0]
+        .toString()
+        .padStart(10, "0")
+        .slice(-7);
+    const message = [
+      "Nouvelle commande Para Daris " + id,
+      ...items.map(
+        ({ p, n }) =>
+          p.brand +
+          " " +
+          p.name +
+          " (" +
+          p.size +
+          ") × " +
+          n +
+          " = " +
+          money(p.price * n),
+      ),
+      ...(discount
+        ? [
+            "Sous-total : " + money(subtotal),
+            "DARIS2026 (−5 %) : −" + money(discount),
+          ]
+        : []),
+      ...(subtotal >= 800 ? ["Livraison offerte"] : []),
+      "Total : " + money(total),
+      "Paiement à la livraison",
+      "Nom : " + data.name,
+      "Ville : " + (data.other || data.city),
+      "Téléphone : " + data.phone,
+      "Adresse : " + data.address,
+    ].join("\n");
+    const url = wa + "?text=" + encodeURIComponent(message);
+    window.open(url, "_blank", "noopener,noreferrer");
+    complete({ id, url });
+  }
+  return (
+    <form onSubmit={submit} className="grid gap-4">
+      <h2>Passer commande</h2>
+      <label>
+        Nom et prénom
+        <input required name="name" autoComplete="name" pattern=".*\S.*" />
+      </label>
+      <label>
+        Ville
+        <select
+          name="city"
+          required
+          defaultValue=""
+          onChange={(e) => set(e.target.value === "other")}
+        >
+          <option disabled value="">
+            Choisissez une ville
+          </option>
+          {"Casablanca,Rabat,Marrakech,Tanger,Fès,Agadir,Salé,Meknès,Oujda,Tétouan,Kénitra,El Jadida,Safi,Mohammédia"
+            .split(",")
+            .map((c) => (
+              <option key={c}>{c}</option>
+            ))}
+          <option value="other">Autre ville</option>
+        </select>
+      </label>
+      {other && (
+        <label>
+          Nom de la ville
+          <input name="other" required pattern=".*\S.*" />
+        </label>
+      )}
+      <label>
+        Numéro de téléphone
+        <input
+          dir="ltr"
+          type="tel"
+          required
+          name="phone"
+          autoComplete="tel"
+          placeholder="06 00 00 00 00"
+          pattern="(0|\+?212)\s*[567](\s*[0-9]){8}"
+          title="Saisissez un numéro de téléphone marocain valide"
+        />
+      </label>
+      <label>
+        Adresse complète
+        <textarea
+          required
+          name="address"
+          autoComplete="street-address"
+          onChange={(e) =>
+            e.target.setCustomValidity(
+              e.target.value.trim() ? "" : "Saisissez votre adresse",
+            )
+          }
+        />
+      </label>
+      <div className="summary">
+        {items.map(({ p, n }) => (
+          <p key={p.id}>
+            {p.name} × {n}
+          </p>
+        ))}
+        <Savings {...{ subtotal, discount }} />
+        <b>Total {money(total)}</b>
+      </div>
+      <p>
+        Paiement à la livraison. WhatsApp va s’ouvrir pour vous permettre
+        d’envoyer votre commande.
+      </p>
+      <button className="primary">
+        Confirmer la commande <MessageCircle />
+      </button>
+    </form>
+  );
+}
+function Savings({ subtotal, discount }) {
+  return (
+    <>
+      {discount > 0 && (
+        <div className="savings">
+          <p>
+            Sous-total <span>{money(subtotal)}</span>
+          </p>
+          <p>
+            DARIS2026 (−5 %) <span>−{money(discount)}</span>
+          </p>
+        </div>
+      )}
+      {subtotal >= 800 && <p>Livraison offerte</p>}
+    </>
+  );
+}
+function App() {
+  const [toast, notify] = useState(null);
+  useEffect(() => {
+    if (!toast) return;
+    const timer = setTimeout(() => notify(null), 3200);
+    return () => clearTimeout(timer);
+  }, [toast]);
+  const [cart, save] = useSaved("daris.cart", {});
+  const [fav, like] = useSaved("daris.fav", []);
+  const [page, setPage] = useState("home"),
+    [cat, category] = useState("all"),
+    [sort, order] = useState("top"),
+    [max, limit] = useState(350);
+  const [q, search] = useState(""),
+    [term, setTerm] = useState(""),
+    [menu, toggle] = useState(false);
+  const [panel, show, modalRef] = usePanel(),
+    [qty, setQty] = useState(1),
+    [slide, setSlide] = useState(0);
+  const [title, highlight, subtitle, action, target] = slides[slide];
+  const items = products
+    .filter((p) => cart[p.id])
+    .map((p) => ({ p, n: cart[p.id] }));
+  const subtotal = items.reduce((s, { p, n }) => s + p.price * n, 0);
+  const discount = subtotal >= 300 ? Math.round(subtotal * 5) / 100 : 0;
+  const total = subtotal - discount;
+  function change(p, n) {
+    save({ ...cart, [p.id]: n });
+  }
+  function add(p, n = 1) {
+    change(p, (cart[p.id] || 0) + n);
+    show(null);
+    notify({ p, n });
+  }
+  function go(to, query = "") {
+    category(typeof to === "number" ? to : "all");
+    setPage(typeof to === "number" ? "all" : to);
+    search("");
+    setTerm(query);
+    order("top");
+    limit(350);
+    show(null);
+    toggle(false);
+    window.scrollTo(0, 0);
+  }
+  function open(p) {
+    setQty(1);
+    show(p);
+    search("");
+  }
+  const clean = (s) =>
+    s
+      .normalize("NFD")
+      .replace(/\p{M}/gu, "")
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}]/gu, "");
+  const match = (p, t) =>
+    clean([p.brand, p.name, p.line, categories[p.cat]].join(" ")).includes(
+      clean(t),
+    );
+  const results = products.filter((p) => match(p, q));
+  const list = products
+    .filter(
+      (p) =>
+        match(p, term) &&
+        (cat === "all" || cat === p.cat) &&
+        p.price <= max &&
+        (page !== "sale" || p.old) &&
+        (page !== "fav" || fav.includes(p.id)),
+    )
+    .sort((a, b) =>
+      sort === "top" ? 0 : (a.price - b.price) * (sort === "low" ? 1 : -1),
+    );
+  const galleryKey = [page, cat, term, list.map((p) => p.id).join("-")].join(
+    "/",
+  );
+  const gallery = useGallery(galleryKey);
+  function grid(arr, section = "catalog") {
+    return (
+      <div
+        key={section + galleryKey}
+        className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5"
+      >
+        {arr.map((p) => (
+          <article key={p.id}>
+            <button
+              className="heart"
+              aria-label={"Favoris " + p.name}
+              aria-pressed={fav.includes(p.id)}
+              onClick={() =>
+                like(
+                  fav.includes(p.id)
+                    ? fav.filter((x) => x !== p.id)
+                    : [...fav, p.id],
+                )
+              }
+            >
+              <Heart fill={fav.includes(p.id) ? "currentColor" : "none"} />
+            </button>
+            {!!p.old && (
+              <span className="discount" dir="ltr">
+                -{Math.round(100 * (1 - p.price / p.old))}%
+              </span>
+            )}
+            <button
+              className="quick"
+              aria-label={"Aperçu rapide " + p.name}
+              onClick={() => open(p)}
+            >
+              <Eye size={17} /> <span>Aperçu rapide</span>
+            </button>
+            <button className="product" onClick={() => open(p)}>
+              <img src={p.image} alt={p.line} />
+              <small>{p.brand}</small>
+              <h3>
+                {p.name} – {p.size}
+              </h3>
+            </button>
+            <Price p={p} />
+            <button
+              className="buy"
+              data-added={toast?.p.id === p.id}
+              onClick={() => add(p)}
+            >
+              {toast?.p.id === p.id ? (
+                <>
+                  <Check size={18} />
+                  Ajouté
+                </>
+              ) : (
+                <>
+                  <ShoppingBag size={18} />
+                  Ajouter au panier
+                </>
+              )}
+            </button>
+          </article>
+        ))}
+      </div>
+    );
+  }
+  function heading(t, to) {
+    return (
+      <div className="heading">
+        <h2>{t}</h2>
+        <button onClick={() => go(to)}>
+          Tout voir <ArrowRight size={18} />
+        </button>
+      </div>
+    );
+  }
+  return (
+    <>
+      <Atmosphere />
+      <div className="announcement">
+        <Truck size={18} />
+        Livraison en 24 à 48 h au Maroc • Paiement à la livraison{" "}
+        <span> · DARIS2026 : −5 % dès 300 DH</span>
+      </div>
+      <header>
+        <div className="wrap top">
+          <button
+            className="mobile"
+            aria-label="Menu"
+            onClick={() => toggle(!menu)}
+          >
+            <Menu />
+          </button>
+          <button onClick={() => go("home")}>
+            <Logo />
+          </button>
+          <form
+            className="search"
+            onSubmit={(e) => {
+              e.preventDefault();
+              go("all", q.trim());
+            }}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget)) search("");
+            }}
+          >
+            <Search size={21} />
+            <input
+              type="search"
+              placeholder="Rechercher un produit ou une marque…"
+              value={q}
+              onChange={(e) => search(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Escape") search("");
+              }}
+            />
+            {q.trim() && (
+              <div className="results">
+                {results.slice(0, 5).map((p) => (
+                  <button key={p.id} onClick={() => open(p)} type="button">
+                    <img src={p.image} width="44" />
+                    {p.name}
+                    <b>{money(p.price)}</b>
+                  </button>
+                ))}
+                {!results.length ? (
+                  "Aucun résultat"
+                ) : (
+                  <button>Voir tous les résultats ({results.length})</button>
+                )}
+              </div>
+            )}
+          </form>
+          <div className="actions">
+            <button aria-label="Favoris" onClick={() => go("fav")}>
+              <Heart />
+            </button>
+            <button
+              className="cart"
+              onClick={() => {
+                notify(null);
+                show("cart");
+              }}
+            >
+              <span>
+                <ShoppingBag />
+                <i>{items.reduce((s, i) => s + i.n, 0)}</i>
+              </span>
+              Panier
+            </button>
+          </div>
+        </div>
+        <nav className={menu ? "shown" : ""}>
+          <div className="wrap">
+            {["Accueil", "Tous les produits", ...categories, "Promos"].map(
+              (t, i) => {
+                let to = ["home", "all", 0, 1, 2, 3, 4, "sale"][i];
+                return (
+                  <button
+                    key={t}
+                    className={
+                      (cat === "all" ? page : cat) === to ? "active" : ""
+                    }
+                    onClick={() => go(to)}
+                  >
+                    {i === 1 && <LayoutGrid size={17} />}
+                    {i === 7 && <Tags size={18} />}
+                    {t}
+                  </button>
+                );
+              },
+            )}
+            <button
+              onClick={() => {
+                go("home");
+                requestAnimationFrame(() =>
+                  document
+                    .getElementById("soins")
+                    ?.scrollIntoView({ behavior: scrollBehavior() }),
+                );
+              }}
+            >
+              Nos soins
+            </button>
+          </div>
+        </nav>
+      </header>
+      <main ref={gallery} className="wrap">
+        {page === "home" ? (
+          <>
+            <section className={"hero slide" + slide}>
+              <Atelier slide={slide} />
+              <div className="copy" key={slide}>
+                <div className="tag">
+                  <MapPin size={15} /> Parapharmacie Daris · Nouaceur
+                </div>
+                <h1>
+                  {title}
+                  <br />
+                  <span>{highlight}</span>
+                </h1>
+                <p>{subtitle}</p>
+                <button className="primary" onClick={() => go(target)}>
+                  {action}
+                  <ArrowRight size={21} />
+                </button>
+              </div>
+              <div className="dots">
+                {slides.map((_, i) => (
+                  <button
+                    key={i}
+                    aria-label={"Diapositive " + (i + 1)}
+                    className={i === slide ? "selected" : ""}
+                    onClick={() => setSlide(i)}
+                  />
+                ))}
+              </div>
+              <div className="arrows">
+                <button
+                  aria-label="Précédent"
+                  onClick={() => setSlide((slide + 2) % 3)}
+                >
+                  <ChevronLeft />
+                </button>
+                <button
+                  aria-label="Suivant"
+                  onClick={() => setSlide((slide + 1) % 3)}
+                >
+                  <ChevronRight />
+                </button>
+              </div>
+            </section>
+            {heading("Nos catégories", "all")}
+            <div className="categories">
+              {categories.map((name, i) => (
+                <button key={name} onClick={() => go(i)}>
+                  <span>
+                    {name}
+                    <ArrowRight size={19} />
+                  </span>
+                  <img alt="" src={products[[4, 3, 7, 5, 6][i]].image} />
+                </button>
+              ))}
+            </div>
+            {heading("Meilleures ventes", "all")}
+            {grid(products.slice(0, 4), "bestsellers")}
+            {heading("Nos promotions", "sale")}
+            {grid(products.filter((p) => p.old).slice(-4), "promotions")}
+            <Services wa={wa} />
+            <section className="features">
+              {[ShieldCheck, Banknote, Headset, Truck].map((Icon, i) => (
+                <a key={i} href={i === 2 ? wa : undefined}>
+                  <Icon />
+                  {
+                    [
+                      "Produits 100 % authentiques",
+                      "Paiement à la livraison",
+                      "Conseils gratuits",
+                      "Livraison rapide",
+                    ][i]
+                  }
+                </a>
+              ))}
+            </section>
+          </>
+        ) : (
+          <>
+            <div className="heading">
+              <h2>
+                {term
+                  ? "Résultats pour « " + term + " »"
+                  : page === "sale"
+                    ? "Nos promotions"
+                    : page === "fav"
+                      ? "Favoris"
+                      : "Tous les produits"}
+              </h2>
+              <button onClick={() => go("home")}>Accueil</button>
+            </div>
+            <div className="filters">
+              <select
+                aria-label="Catégorie"
+                value={cat}
+                onChange={(e) =>
+                  category(e.target.value === "all" ? "all" : +e.target.value)
+                }
+              >
+                <option value="all">Toutes les catégories</option>
+                {categories.map((c, i) => (
+                  <option key={c} value={i}>
+                    {c}
+                  </option>
+                ))}
+              </select>
+              <label>
+                Prix jusqu’à {money(max)}
+                <input
+                  type="range"
+                  min="0"
+                  max="350"
+                  value={max}
+                  onChange={(e) => limit(+e.target.value)}
+                />
+              </label>
+              <select
+                aria-label="Trier par"
+                value={sort}
+                onChange={(e) => order(e.target.value)}
+              >
+                <option value="top">Meilleures ventes</option>
+                <option value="low">Prix croissant</option>
+                <option value="high">Prix décroissant</option>
+              </select>
+            </div>
+            {list.length ? (
+              grid(list)
+            ) : (
+              <div className="empty">
+                Aucun produit pour le moment
+                <button className="primary" onClick={() => go("all")}>
+                  Voir tous les produits
+                </button>
+              </div>
+            )}
+          </>
+        )}
+      </main>
+
+      <footer>
+        <div className="wrap">
+          <Logo />
+          <div>
+            <b>Liens utiles</b>
+            <button onClick={() => go("all")}>Tous les produits</button>
+            <button onClick={() => go("sale")}>Promos</button>
+          </div>
+          <div>
+            <b>Contact</b>
+            <a href={wa}>
+              <MessageCircle />
+              WhatsApp
+            </a>
+            <a href="tel:+212600000000">
+              <Phone />
+              <bdi>+212 600 000 000</bdi>
+            </a>
+          </div>
+          <div>
+            <b>Horaires</b>
+            <p>Du lundi au samedi</p>
+            <p>
+              <Clock />
+              <bdi>09:00 – 19:00</bdi>
+            </p>
+          </div>
+        </div>
+      </footer>
+      {toast && !panel && (
+        <div role="status" key={toast.p.id} className="toast">
+          <Check size={18} />
+          <span>
+            {toast.n} × {toast.p.brand} · Ajouté au panier
+          </span>
+          <button
+            onClick={() => {
+              notify(null);
+              show("cart");
+            }}
+          >
+            Voir le panier
+          </button>
+        </div>
+      )}
+      {panel && (
+        <Modal
+          modalRef={modalRef}
+          key={typeof panel === "string" ? panel : panel.id || "detail"}
+          drawer={typeof panel === "string"}
+          close={() => show(null)}
+        >
+          {panel === "cart" ? (
+            <>
+              <h2>Mon panier</h2>
+              <Benefits amount={subtotal} money={money} />
+              {items.length ? (
+                <>
+                  {items.map(({ p, n }) => (
+                    <div key={p.id} className="row">
+                      <img width="72" src={p.image} />
+                      <div className="grow">
+                        <b>{p.name}</b>
+                        <Price p={p} />
+                        <Quantity n={n} set={(v) => change(p, v)} />
+                      </div>
+                      <button
+                        aria-label="Supprimer"
+                        onClick={() => change(p, 0)}
+                      >
+                        <Trash2 size={20} />
+                      </button>
+                    </div>
+                  ))}
+                  <Savings {...{ subtotal, discount }} />
+                  <div className="flex justify-between my-6 text-lg font-bold">
+                    Total <span>{money(total)}</span>
+                  </div>
+                  <button
+                    className="primary w-full"
+                    onClick={() => show("checkout")}
+                  >
+                    Passer commande <ArrowRight />
+                  </button>
+                  <button className="mx-auto mt-5" onClick={() => show(null)}>
+                    Continuer mes achats
+                  </button>
+                </>
+              ) : (
+                <div className="empty">
+                  <ShoppingBag />
+                  Votre panier est vide
+                  <button className="primary" onClick={() => go("all")}>
+                    Découvrir la boutique
+                  </button>
+                </div>
+              )}
+            </>
+          ) : panel === "checkout" ? (
+            <>
+              <Checkout
+                items={items}
+                total={total}
+                discount={discount}
+                subtotal={subtotal}
+                complete={(result) => {
+                  save({});
+                  show(result);
+                }}
+              />
+              <button className="mt-4" onClick={() => show("cart")}>
+                Retour au panier
+              </button>
+            </>
+          ) : panel.url ? (
+            <div className="empty">
+              <CheckCircle size={46} />
+              <h2>Commande préparée</h2>
+              <b dir="ltr">{panel.id}</b>Envoyez le message préparé sur WhatsApp
+              pour transmettre votre commande à la boutique.
+              <a
+                className="primary"
+                href={panel.url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Ouvrir WhatsApp
+              </a>
+            </div>
+          ) : (
+            <div className="details">
+              <img src={panel.image} />
+              <div>
+                <small>
+                  {panel.brand} · {panel.line}
+                </small>
+                <h2>
+                  {panel.name} – {panel.size}
+                </h2>
+                <Price p={panel} />
+                <p>{panel.desc}</p>
+                <b>Conseils d’utilisation</b>
+                <p>{panel.usage}</p>
+                <b>Ingrédients clés</b>
+                <p>{panel.ingredients}</p>
+                <div className="flex flex-wrap gap-3 mt-5">
+                  <Quantity n={qty} set={setQty} />
+                  <button
+                    className="primary grow"
+                    onClick={() => add(panel, qty)}
+                  >
+                    Ajouter au panier
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+        </Modal>
+      )}
+    </>
+  );
+}
+createRoot(document.getElementById("root")).render(<App />);
