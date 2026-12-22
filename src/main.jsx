@@ -77,7 +77,7 @@ function Logo() {
   return (
     <img
       className="logo"
-      src="/logo.svg?v=2"
+      src={import.meta.env.BASE_URL + "logo.svg?v=2"}
       alt="Daris Parapharmacie"
       width="160"
       height="75"

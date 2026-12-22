@@ -167,6 +167,6 @@ export const products = rows.map(
     desc,
     usage,
     ingredients,
-    image: "/p" + id + ".webp",
+    image: import.meta.env.BASE_URL + "p" + id + ".webp",
   }),
 );

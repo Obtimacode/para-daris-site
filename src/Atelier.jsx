@@ -226,7 +226,7 @@ export function Atelier({ slide }) {
         ) : null}
       </svg>
       {slide !== 0 && (
-        <img src={slide === 1 ? "/p1.webp" : "/p0.webp"} alt="" />
+        <img src={import.meta.env.BASE_URL + (slide === 1 ? "p1.webp" : "p0.webp")} alt="" />
       )}
       <div className="seal">
         <ShieldCheck size={25} />
