@@ -925,3 +925,9 @@ nav button {
     min-width: 155px;
   }
 }
+
+:root, html, body {
+  color-scheme: only light;
+  background-color: #faf9f6;
+  color: #213b37;
+}
