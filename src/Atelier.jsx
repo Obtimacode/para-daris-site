@@ -6,7 +6,7 @@ import {
   Sparkles,
   Droplet,
   Waves,
-  Flower2,
+  Footprints,
 } from "lucide-react";
 
 const colors = {
@@ -126,12 +126,13 @@ export function Services({ wa }) {
           ["laser", "Épilation définitive au laser"],
           ["hijama", "Hijama thérapeutique"],
           ["microneedling", "Soins visage & Microneedling"],
-          ["onglerie", "Onglerie professionnelle"],
+          ["pedicure-medicale", "PÉDICURE MÉDICALE"],
         ].map(([file, name], i) => {
-          const Icon = [Sparkles, Droplet, Waves, Flower2][i];
+          const Icon = [Sparkles, Droplet, Waves, Footprints][i];
           return (
             <a
               key={name}
+              className={i === 3 ? "pedicure" : undefined}
               target="_blank"
               rel="noreferrer"
               href={
@@ -140,6 +141,7 @@ export function Services({ wa }) {
                 encodeURIComponent(
                   "Bonjour Parapharmacie Daris, je souhaite réserver un rendez-vous pour le soin : " +
                     name +
+                    (i === 3 ? " (soin médical des pieds et des ongles)" : "") +
                     " à Nouaceur. Quelles sont vos disponibilités ?",
                 )
               }
@@ -158,6 +160,7 @@ export function Services({ wa }) {
                 <Icon size={16} strokeWidth={1.4} /> 0{i + 1}
               </div>
               <h3>{name}</h3>
+              {i === 3 && <p>Soin médical des pieds et des ongles</p>}
               <span>
                 Réserver sur WhatsApp <ArrowUpRight size={16} />
               </span>

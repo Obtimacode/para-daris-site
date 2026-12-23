@@ -522,3 +522,88 @@ footer .contact-links a {
     font-size: 13px;
   }
 }
+
+.categories .category-symbol {
+  width: clamp(90px, 9vw, 125px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #ffffffa8;
+  border: var(--rim);
+  color: var(--green);
+  box-shadow: var(--depth);
+  transition: transform 0.3s;
+}
+.categories .category-symbol svg {
+  display: block;
+  margin: 0;
+  width: 46%;
+  height: 46%;
+  stroke-width: 1.35;
+}
+.categories button:hover .category-symbol {
+  transform: scale(0.95);
+}
+#soins .pedicure h3 {
+  font-size: clamp(23px, 2vw, 31px);
+  letter-spacing: 0.01em;
+}
+#soins .pedicure p {
+  font-size: 14px;
+  font-weight: 500;
+  color: white;
+  line-height: 1.35;
+  margin-top: -7px;
+  text-shadow: 0 1px 4px #0008;
+}
+#soins .pedicure:before {
+  background: linear-gradient(transparent 22%, #0829238c 50%, #082923fa);
+}
+@media (min-width: 901px) {
+  header > nav .wrap {
+    gap: 7px;
+  }
+  header > nav button {
+    font-size: clamp(11px, 0.9vw, 13px);
+    text-wrap: balance;
+  }
+  header > nav button:nth-last-child(2) {
+    color: #8d6c34;
+  }
+  .categories {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .categories button:nth-child(n) {
+    min-width: 0;
+    padding-inline: 0;
+  }
+  .categories button:nth-child(n) img,
+  .categories .category-symbol {
+    width: min(100%, 118px);
+  }
+  .categories button:nth-child(n) span {
+    font-size: clamp(11px, 1vw, 13px);
+    overflow-wrap: anywhere;
+  }
+}
+@media (min-width: 901px) and (max-width: 1150px) {
+  header > nav .wrap {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  header > nav button {
+    max-width: none;
+    height: 36px;
+  }
+  #soins {
+    scroll-margin-top: 220px;
+  }
+}
+@media (max-width: 680px) {
+  .categories button:nth-child(n) {
+    min-width: 128px;
+  }
+}

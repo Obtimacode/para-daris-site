@@ -2,13 +2,24 @@ import records from "./products.json";
 
 const parent = (path) => path.split(" > ")[0];
 export const categories = [
-  ...new Set(records.flatMap((r) => r.categories.map(parent))),
+  "Soins de bébé",
+  "Soins du visage",
+  "Soins des cheveux",
+  "Hygiène dentaire",
+  "Compléments alimentaires",
+  "Matériel orthopédique",
+  "Chaussures médicales",
+  "Diabétologie",
 ];
 export const filters = [
   ...categories,
-  ...new Set(
-    records.flatMap((r) => r.categories.filter((c) => c.includes(" > "))),
-  ),
+  ...categories.flatMap((root) => [
+    ...new Set(
+      records.flatMap((r) =>
+        r.categories.filter((path) => path.startsWith(root + " > ")),
+      ),
+    ),
+  ]),
 ];
 
 function plainText(value) {

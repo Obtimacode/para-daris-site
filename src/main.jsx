@@ -8,7 +8,7 @@ import "./fetes.css";
 import "./noel.css";
 import { Snow, Corners, Holiday } from "./Noel";
 import { Atelier, Services, Benefits } from "./Atelier";
-import { Eye, Check, MapPin } from "lucide-react";
+import { Eye, Check, MapPin, Footprints, Droplet } from "lucide-react";
 import {
   products,
   categories,
@@ -483,7 +483,11 @@ function App() {
             </button>
             <button className="product" onClick={() => open(p)}>
               <img src={p.image} loading="lazy" alt={p.name} />
-              <small>{p.group}</small>
+              <small>
+                {cat !== "all" && p.filterIds.includes(cat)
+                  ? filters[cat].split(" > ")[0]
+                  : p.group}
+              </small>
               <h3>{p.name}</h3>
             </button>
             <Price p={p} />
@@ -700,12 +704,18 @@ function App() {
                     {name}
                     <ArrowRight size={19} />
                   </span>
-                  <img alt="" src={featured[i].image} />
+                  {i === 7 || !featured[i] ? (
+                    <b className="category-symbol" aria-hidden="true">
+                      {i === 7 ? <Droplet /> : <Footprints />}
+                    </b>
+                  ) : (
+                    <img alt="" src={featured[i].image} />
+                  )}
                 </button>
               ))}
             </div>
             {heading("Notre sélection", "all")}
-            {grid(featured.slice(0, 4), "selection")}
+            {grid(featured.filter(Boolean).slice(0, 4), "selection")}
             {heading("Nos promotions", "sale")}
             {grid(promotions.slice(0, 4), "promotions")}
             <section className="features">

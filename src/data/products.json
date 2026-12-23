@@ -5,7 +5,7 @@
     "regularPrice": 160,
     "salePrice": 130,
     "categories": [
-      "Soins Bébé > Change & Liniment"
+      "Soins de bébé > Change & Liniment"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2024/03/43e9b95e-f4cb-417f-84a6-2cd1e17af75e-Photoroom.png"
@@ -18,7 +18,7 @@
     "regularPrice": 70,
     "salePrice": 55,
     "categories": [
-      "Soins Bébé > Toilette Bébé"
+      "Soins de bébé > Toilette Bébé"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2024/03/Liniderm-1.png"
@@ -31,7 +31,7 @@
     "regularPrice": 50,
     "salePrice": 39,
     "categories": [
-      "Corps > Crèmes Réparatrices"
+      "Soins du visage > Crèmes Réparatrices"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2024/03/Untitled-design-56.png"
@@ -44,7 +44,7 @@
     "regularPrice": 320,
     "salePrice": 250,
     "categories": [
-      "Soins Bébé > Change & Liniment"
+      "Soins de bébé > Change & Liniment"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2024/03/Liniderm.png"
@@ -57,7 +57,7 @@
     "regularPrice": 370,
     "salePrice": 350,
     "categories": [
-      "Soins Visage > Anti-Taches / Anti-Pigment"
+      "Soins du visage > Anti-Taches / Anti-Pigment"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2024/03/Untitled-design-33.png"
@@ -70,7 +70,7 @@
     "regularPrice": 350,
     "salePrice": 330,
     "categories": [
-      "Soins Visage > Anti-Taches / Anti-Pigment"
+      "Soins du visage > Anti-Taches / Anti-Pigment"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2024/03/Untitled-design-31.png"
@@ -83,7 +83,7 @@
     "regularPrice": 138,
     "salePrice": null,
     "categories": [
-      "Soins Bébé > Toilette Bébé"
+      "Soins de bébé > Toilette Bébé"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2024/03/Untitled-design-26.png"
@@ -96,7 +96,7 @@
     "regularPrice": 199,
     "salePrice": null,
     "categories": [
-      "Soins Visage > Protection Solaire Visage"
+      "Soins du visage > Protection Solaire Visage"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2024/03/Untitled-design-57-1.png"
@@ -109,7 +109,7 @@
     "regularPrice": 60,
     "salePrice": 55,
     "categories": [
-      "Soins Bébé > Accessoires Bébé"
+      "Soins de bébé > Accessoires Bébé"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2024/03/Untitled-design-54.png"
@@ -122,7 +122,7 @@
     "regularPrice": 190,
     "salePrice": 170,
     "categories": [
-      "Soins Bébé > Change & Liniment"
+      "Soins de bébé > Change & Liniment"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/10/LiNiDERM-2.jpg"
@@ -135,7 +135,7 @@
     "regularPrice": 296,
     "salePrice": 178,
     "categories": [
-      "Soins Visage > Crèmes Hydratantes"
+      "Soins du visage > Crèmes Hydratantes"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/01/cv.png"
@@ -148,7 +148,7 @@
     "regularPrice": 170,
     "salePrice": 160,
     "categories": [
-      "Soins Visage > Sérums (Vitamine C, Niacinamide, Acide Hyaluronique…)"
+      "Soins du visage > Sérums (Vitamine C, Niacinamide, Acide Hyaluronique…)"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/cv-1.png"
@@ -161,7 +161,7 @@
     "regularPrice": 188,
     "salePrice": 178,
     "categories": [
-      "Soins Visage > Sérums (Vitamine C, Niacinamide, Acide Hyaluronique…)"
+      "Soins du visage > Sérums (Vitamine C, Niacinamide, Acide Hyaluronique…)"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/Untitled-design-63.png"
@@ -174,7 +174,7 @@
     "regularPrice": 159,
     "salePrice": 139,
     "categories": [
-      "Soins Visage > Anti-Âge & Rétinol"
+      "Soins du visage > Anti-Âge & Rétinol"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/cv-2.png"
@@ -187,7 +187,7 @@
     "regularPrice": 521,
     "salePrice": 349,
     "categories": [
-      "Soins Visage > Traitement Acné / Imperfections"
+      "Soins du visage > Traitement Acné / Imperfections"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/cv-3.png"
@@ -200,7 +200,7 @@
     "regularPrice": 499,
     "salePrice": 350,
     "categories": [
-      "Soins Visage > Anti-Âge & Rétinol"
+      "Soins du visage > Anti-Âge & Rétinol"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/cv-4.png"
@@ -213,7 +213,7 @@
     "regularPrice": 550,
     "salePrice": 385,
     "categories": [
-      "Soins Visage > Anti-Âge & Rétinol"
+      "Soins du visage > Anti-Âge & Rétinol"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/cv-5.png"
@@ -226,7 +226,7 @@
     "regularPrice": 185,
     "salePrice": 180,
     "categories": [
-      "Soins Visage > Sérums (Vitamine C, Niacinamide, Acide Hyaluronique…)"
+      "Soins du visage > Sérums (Vitamine C, Niacinamide, Acide Hyaluronique…)"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/cv-6.png"
@@ -239,7 +239,7 @@
     "regularPrice": 250,
     "salePrice": null,
     "categories": [
-      "Soins Visage > Sérums (Vitamine C, Niacinamide, Acide Hyaluronique…)"
+      "Soins du visage > Sérums (Vitamine C, Niacinamide, Acide Hyaluronique…)"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/cv-7.png"
@@ -252,7 +252,7 @@
     "regularPrice": 215,
     "salePrice": 193,
     "categories": [
-      "Soins Visage > Sérums (Vitamine C, Niacinamide, Acide Hyaluronique…)"
+      "Soins du visage > Sérums (Vitamine C, Niacinamide, Acide Hyaluronique…)"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/cv-8.png"
@@ -265,7 +265,7 @@
     "regularPrice": 85,
     "salePrice": 79,
     "categories": [
-      "Soins Visage > Sérums (Vitamine C, Niacinamide, Acide Hyaluronique…)"
+      "Soins du visage > Sérums (Vitamine C, Niacinamide, Acide Hyaluronique…)"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/Para.png"
@@ -278,7 +278,7 @@
     "regularPrice": 85,
     "salePrice": 79,
     "categories": [
-      "Soins Visage > Sérums (Vitamine C, Niacinamide, Acide Hyaluronique…)"
+      "Soins du visage > Sérums (Vitamine C, Niacinamide, Acide Hyaluronique…)"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/Para-1.png"
@@ -291,7 +291,7 @@
     "regularPrice": 200,
     "salePrice": 175,
     "categories": [
-      "Soins Visage > Sérums (Vitamine C, Niacinamide, Acide Hyaluronique…)"
+      "Soins du visage > Sérums (Vitamine C, Niacinamide, Acide Hyaluronique…)"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/Para-2.png"
@@ -304,7 +304,7 @@
     "regularPrice": 189,
     "salePrice": 180,
     "categories": [
-      "Soins Visage > Sérums (Vitamine C, Niacinamide, Acide Hyaluronique…)"
+      "Soins du visage > Sérums (Vitamine C, Niacinamide, Acide Hyaluronique…)"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/Para-3.png"
@@ -317,7 +317,7 @@
     "regularPrice": 200,
     "salePrice": 180,
     "categories": [
-      "Soins Visage > Anti-Âge & Rétinol"
+      "Soins du visage > Anti-Âge & Rétinol"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/Para-4.png"
@@ -330,7 +330,7 @@
     "regularPrice": 230,
     "salePrice": 219,
     "categories": [
-      "Soins Bébé > Allaitement & Maternité"
+      "Soins de bébé > Allaitement & Maternité"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/Para-5.png"
@@ -343,7 +343,7 @@
     "regularPrice": 120,
     "salePrice": 105,
     "categories": [
-      "Soins Bébé > Allaitement & Maternité"
+      "Soins de bébé > Allaitement & Maternité"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/Lansinoh-1.png"
@@ -356,7 +356,7 @@
     "regularPrice": 70,
     "salePrice": 60,
     "categories": [
-      "Soins Bébé > Allaitement & Maternité"
+      "Soins de bébé > Allaitement & Maternité"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/Para-6.png"
@@ -369,7 +369,8 @@
     "regularPrice": 147,
     "salePrice": null,
     "categories": [
-      "Matériel Médical > Produits Diabétique"
+      "Matériel orthopédique",
+      "Diabétologie > Trousses pour diabétiques"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/Trousse.png"
@@ -382,7 +383,8 @@
     "regularPrice": 300,
     "salePrice": null,
     "categories": [
-      "Matériel Médical > Produits Diabétique"
+      "Matériel orthopédique",
+      "Diabétologie > Trousses pour diabétiques"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/Para-7.png"
@@ -395,7 +397,7 @@
     "regularPrice": 121,
     "salePrice": null,
     "categories": [
-      "Soins Cheveux > Shampoings"
+      "Soins des cheveux > Shampoings"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/Para-8.png"
@@ -408,7 +410,7 @@
     "regularPrice": 127,
     "salePrice": null,
     "categories": [
-      "Soins Cheveux > Shampoings"
+      "Soins des cheveux > Shampoings"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/Para-9.png"
@@ -421,7 +423,7 @@
     "regularPrice": 129,
     "salePrice": null,
     "categories": [
-      "Soins Cheveux > Shampoings"
+      "Soins des cheveux > Shampoings"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/Para-10.png"
@@ -434,7 +436,7 @@
     "regularPrice": 119,
     "salePrice": null,
     "categories": [
-      "Soins Cheveux > Nutrition & Hydratation"
+      "Soins des cheveux > Nutrition & Hydratation"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/Para-11.png"
@@ -447,7 +449,7 @@
     "regularPrice": 227,
     "salePrice": null,
     "categories": [
-      "Soins Cheveux > Shampoings"
+      "Soins des cheveux > Shampoings"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/Para-12.png"
@@ -460,7 +462,7 @@
     "regularPrice": 121,
     "salePrice": null,
     "categories": [
-      "Soins Cheveux > Après-Shampoings"
+      "Soins des cheveux > Après-Shampoings"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/Klorane-5.png"
@@ -473,7 +475,7 @@
     "regularPrice": 249,
     "salePrice": null,
     "categories": [
-      "Hygiène Dentaire > Brossettes & Brosses à Dents"
+      "Hygiène dentaire > Brossettes & Brosses à Dents"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/Oral-B-Kids-.png"
@@ -486,7 +488,7 @@
     "regularPrice": 249,
     "salePrice": null,
     "categories": [
-      "Hygiène Dentaire > Brossettes & Brosses à Dents"
+      "Hygiène dentaire > Brossettes & Brosses à Dents"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/Oral-B-Kids-1.png"
@@ -499,7 +501,7 @@
     "regularPrice": 94,
     "salePrice": null,
     "categories": [
-      "Corps > Crèmes Réparatrices"
+      "Soins du visage > Crèmes Réparatrices"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/Oral-B-Kids-2.png"
@@ -512,8 +514,8 @@
     "regularPrice": 139,
     "salePrice": null,
     "categories": [
-      "Soins Visage > Gommages & Exfoliants",
-      "Soins Visage > Traitement Acné / Imperfections"
+      "Soins du visage > Gommages & Exfoliants",
+      "Soins du visage > Traitement Acné / Imperfections"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/Oral-B-Kids-3.png"
@@ -526,7 +528,7 @@
     "regularPrice": 205,
     "salePrice": null,
     "categories": [
-      "Soins Visage > Crèmes Hydratantes"
+      "Soins du visage > Crèmes Hydratantes"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/Eucerin-UreaRepair-1.png"
@@ -539,7 +541,7 @@
     "regularPrice": 394,
     "salePrice": null,
     "categories": [
-      "Soins Visage > Soin Contour des Yeux"
+      "Soins du visage > Soin Contour des Yeux"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/Eucerin-UreaRepair-2.png"
@@ -552,8 +554,8 @@
     "regularPrice": 189,
     "salePrice": null,
     "categories": [
-      "Soins Visage > Anti-Taches / Anti-Pigment",
-      "Soins Visage > Nettoyants & Gels"
+      "Soins du visage > Anti-Taches / Anti-Pigment",
+      "Soins du visage > Nettoyants & Gels"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/Eucerin-UreaRepair-3.png"
@@ -566,7 +568,7 @@
     "regularPrice": 96,
     "salePrice": null,
     "categories": [
-      "Compléments Alimentaires > Sommeil & Relaxation"
+      "Compléments alimentaires > Sommeil & Relaxation"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/Hydra-Plus-Melatonine-1.png"
@@ -579,7 +581,7 @@
     "regularPrice": 130,
     "salePrice": null,
     "categories": [
-      "Compléments Alimentaires > Vitalité & Immunité"
+      "Compléments alimentaires > Vitalité & Immunité"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/Hydra-Plus-Melatonine-2.png"
@@ -592,7 +594,7 @@
     "regularPrice": 199,
     "salePrice": null,
     "categories": [
-      "Compléments Alimentaires > Beauté & Peau"
+      "Compléments alimentaires > Beauté & Peau"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/Hydra-Plus-Melatonine-2-2.png"
@@ -605,7 +607,7 @@
     "regularPrice": 99,
     "salePrice": null,
     "categories": [
-      "Soins Bébé > Change & Liniment"
+      "Soins de bébé > Change & Liniment"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/Klorane-Bebe-.png"
@@ -618,7 +620,7 @@
     "regularPrice": 57,
     "salePrice": null,
     "categories": [
-      "Soins Bébé > Toilette Bébé"
+      "Soins de bébé > Toilette Bébé"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/Klorane-Bebe-1-1.png"
@@ -631,7 +633,7 @@
     "regularPrice": 113,
     "salePrice": null,
     "categories": [
-      "Soins Bébé"
+      "Soins de bébé"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/Klorane-Bebe-1-2.png"
@@ -644,7 +646,7 @@
     "regularPrice": 209,
     "salePrice": null,
     "categories": [
-      "Soins Visage > Anti-Taches / Anti-Pigment"
+      "Soins du visage > Anti-Taches / Anti-Pigment"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/Eucerin11.png"
@@ -657,7 +659,7 @@
     "regularPrice": 199,
     "salePrice": null,
     "categories": [
-      "Soins Visage"
+      "Soins du visage"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/Eucerin12.png"
@@ -670,7 +672,7 @@
     "regularPrice": 229,
     "salePrice": null,
     "categories": [
-      "Soins Visage > Protection Solaire Visage"
+      "Soins du visage > Protection Solaire Visage"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/Eucerin13.png"
@@ -683,7 +685,7 @@
     "regularPrice": 138,
     "salePrice": null,
     "categories": [
-      "Soins Visage > Nettoyants & Gels"
+      "Soins du visage > Nettoyants & Gels"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/Eucerincc.png"
@@ -696,7 +698,7 @@
     "regularPrice": 184,
     "salePrice": null,
     "categories": [
-      "Soins Visage > Protection Solaire Visage"
+      "Soins du visage > Protection Solaire Visage"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/Eucerin14.png"
@@ -709,7 +711,7 @@
     "regularPrice": 199,
     "salePrice": null,
     "categories": [
-      "Soins Visage > Protection Solaire Visage"
+      "Soins du visage > Protection Solaire Visage"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/Eucerin15.png"
@@ -722,7 +724,7 @@
     "regularPrice": 59,
     "salePrice": null,
     "categories": [
-      "Hygiène Dentaire > Bains de Bouche"
+      "Hygiène dentaire > Bains de Bouche"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/Vitis-Bain.png"
@@ -735,7 +737,7 @@
     "regularPrice": 62,
     "salePrice": null,
     "categories": [
-      "Hygiène Dentaire > Bains de Bouche"
+      "Hygiène dentaire > Bains de Bouche"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/Vitis-Bain-1.png"
@@ -748,7 +750,7 @@
     "regularPrice": 154,
     "salePrice": null,
     "categories": [
-      "Soins Bébé > Toilette Bébé"
+      "Soins de bébé > Toilette Bébé"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/bebe.png"
@@ -761,7 +763,7 @@
     "regularPrice": 161,
     "salePrice": null,
     "categories": [
-      "Soins Bébé > Soins Peau Bébé / Maman"
+      "Soins de bébé > Soins Peau Bébé / Maman"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/bebe-1.png"
@@ -774,7 +776,7 @@
     "regularPrice": 120,
     "salePrice": null,
     "categories": [
-      "Soins Bébé > Toilette Bébé"
+      "Soins de bébé > Toilette Bébé"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/11/bebe-2.png"
@@ -787,7 +789,7 @@
     "regularPrice": 199,
     "salePrice": null,
     "categories": [
-      "Soins Bébé > Soins Peau Bébé / Maman"
+      "Soins de bébé > Soins Peau Bébé / Maman"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/12/camilia.png"
@@ -800,8 +802,8 @@
     "regularPrice": 90,
     "salePrice": null,
     "categories": [
-      "Corps > Soins Cicatrisants",
-      "Corps > Soins Peau Irritée"
+      "Soins du visage > Soins Cicatrisants",
+      "Soins du visage > Soins Peau Irritée"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/12/camilia-1.png"
@@ -814,7 +816,7 @@
     "regularPrice": 750,
     "salePrice": null,
     "categories": [
-      "Soins Bébé > Allaitement & Maternité"
+      "Soins de bébé > Allaitement & Maternité"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/12/camilia-2.png"
@@ -827,7 +829,7 @@
     "regularPrice": 200,
     "salePrice": null,
     "categories": [
-      "Soins Visage > Gommages & Exfoliants"
+      "Soins du visage > Gommages & Exfoliants"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/12/CeraVe.png"
@@ -840,7 +842,7 @@
     "regularPrice": 160,
     "salePrice": null,
     "categories": [
-      "Soins Bébé > Allaitement & Biberonnerie"
+      "Soins de bébé > Allaitement & Biberonnerie"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/12/Avent-2.png"
@@ -853,7 +855,7 @@
     "regularPrice": 139,
     "salePrice": null,
     "categories": [
-      "Soins Bébé > Allaitement & Biberonnerie"
+      "Soins de bébé > Allaitement & Biberonnerie"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/12/Avent-3.png"
@@ -866,7 +868,7 @@
     "regularPrice": 150,
     "salePrice": null,
     "categories": [
-      "Soins Bébé > Allaitement & Biberonnerie"
+      "Soins de bébé > Allaitement & Biberonnerie"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/12/CeraVe-1-1.png"
@@ -879,7 +881,7 @@
     "regularPrice": 150,
     "salePrice": null,
     "categories": [
-      "Soins Bébé > Allaitement & Biberonnerie"
+      "Soins de bébé > Allaitement & Biberonnerie"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/12/CeraVe-4.png"
@@ -892,7 +894,7 @@
     "regularPrice": 199,
     "salePrice": null,
     "categories": [
-      "Soins Bébé > Allaitement & Maternité"
+      "Soins de bébé > Allaitement & Maternité"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/12/CeraVe-3.png"
@@ -905,7 +907,7 @@
     "regularPrice": 149,
     "salePrice": null,
     "categories": [
-      "Soins Bébé > Allaitement & Maternité"
+      "Soins de bébé > Allaitement & Maternité"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/12/Avent.png"
@@ -918,7 +920,7 @@
     "regularPrice": 260,
     "salePrice": null,
     "categories": [
-      "Soins Bébé > Allaitement & Maternité"
+      "Soins de bébé > Allaitement & Maternité"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/12/Avent-1.png"
@@ -931,8 +933,8 @@
     "regularPrice": 110,
     "salePrice": null,
     "categories": [
-      "Soins Cheveux > Nutrition & Hydratation",
-      "Soins Cheveux > Shampoings"
+      "Soins des cheveux > Nutrition & Hydratation",
+      "Soins des cheveux > Shampoings"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/12/RR-Line-real-star-1.png"
@@ -945,7 +947,7 @@
     "regularPrice": 110,
     "salePrice": null,
     "categories": [
-      "Soins Cheveux > Nutrition & Hydratation"
+      "Soins des cheveux > Nutrition & Hydratation"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/12/RR-Line-real-star-2.png"
@@ -958,7 +960,7 @@
     "regularPrice": 169,
     "salePrice": null,
     "categories": [
-      "Soins Cheveux > Shampoings"
+      "Soins des cheveux > Shampoings"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/12/LOreal-Professionnel-.png"
@@ -971,7 +973,7 @@
     "regularPrice": 199,
     "salePrice": null,
     "categories": [
-      "Soins Cheveux"
+      "Soins des cheveux"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/12/LOreal-Professionnel-1.png"
@@ -984,7 +986,7 @@
     "regularPrice": 140,
     "salePrice": null,
     "categories": [
-      "Soins Cheveux > Shampoings"
+      "Soins des cheveux > Shampoings"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/12/LOreal-Professionnel-2.png"
@@ -997,7 +999,7 @@
     "regularPrice": 150,
     "salePrice": null,
     "categories": [
-      "Soins Cheveux > Nutrition & Hydratation"
+      "Soins des cheveux > Nutrition & Hydratation"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/12/Real-Star.png"
@@ -1010,8 +1012,8 @@
     "regularPrice": 150,
     "salePrice": null,
     "categories": [
-      "Soins Cheveux > Nutrition & Hydratation",
-      "Soins Cheveux > Shampoings"
+      "Soins des cheveux > Nutrition & Hydratation",
+      "Soins des cheveux > Shampoings"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/12/Real-Star-1.png"
@@ -1024,7 +1026,7 @@
     "regularPrice": 100,
     "salePrice": null,
     "categories": [
-      "Compléments Alimentaires > Nutrition générale"
+      "Compléments alimentaires > Nutrition générale"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/12/Vertuplus.png"
@@ -1037,7 +1039,7 @@
     "regularPrice": 140,
     "salePrice": null,
     "categories": [
-      "Compléments Alimentaires > Vitalité & Immunité"
+      "Compléments alimentaires > Vitalité & Immunité"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/12/Vertuplus-2.png"
@@ -1050,7 +1052,7 @@
     "regularPrice": 350,
     "salePrice": null,
     "categories": [
-      "Compléments Alimentaires > Articulations"
+      "Compléments alimentaires > Articulations"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/12/NOW-1.png"
@@ -1063,7 +1065,7 @@
     "regularPrice": 338,
     "salePrice": null,
     "categories": [
-      "Compléments Alimentaires > Vitalité & Immunité"
+      "Compléments alimentaires > Vitalité & Immunité"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/12/NOW-2.png"
@@ -1076,7 +1078,7 @@
     "regularPrice": 350,
     "salePrice": null,
     "categories": [
-      "Compléments Alimentaires > Nutrition générale"
+      "Compléments alimentaires > Nutrition générale"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/12/NOW-3.png"
@@ -1089,7 +1091,7 @@
     "regularPrice": 300,
     "salePrice": null,
     "categories": [
-      "Compléments Alimentaires > Vitalité & Immunité"
+      "Compléments alimentaires > Vitalité & Immunité"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/12/ocpans.png"
@@ -1102,7 +1104,7 @@
     "regularPrice": 149,
     "salePrice": null,
     "categories": [
-      "Compléments Alimentaires > Vitalité & Immunité"
+      "Compléments alimentaires > Vitalité & Immunité"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/12/Mgd.png"
@@ -1115,7 +1117,7 @@
     "regularPrice": 129,
     "salePrice": null,
     "categories": [
-      "Compléments Alimentaires > Vitalité & Immunité"
+      "Compléments alimentaires > Vitalité & Immunité"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/12/Mgd-1.png"
@@ -1128,7 +1130,7 @@
     "regularPrice": 169,
     "salePrice": null,
     "categories": [
-      "Soins Bébé > Accessoires Bébé"
+      "Soins de bébé > Accessoires Bébé"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/12/biad.png"
@@ -1141,7 +1143,7 @@
     "regularPrice": 99,
     "salePrice": null,
     "categories": [
-      "Compléments Alimentaires > Vitalité & Immunité"
+      "Compléments alimentaires > Vitalité & Immunité"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/12/Vitabiotics-.png"
@@ -1154,7 +1156,7 @@
     "regularPrice": 170,
     "salePrice": null,
     "categories": [
-      "Compléments Alimentaires > Beauté & Peau"
+      "Compléments alimentaires > Beauté & Peau"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/12/Vitabiotics-1.png"
@@ -1167,7 +1169,7 @@
     "regularPrice": 119,
     "salePrice": null,
     "categories": [
-      "Compléments Alimentaires > Nutrition générale"
+      "Compléments alimentaires > Nutrition générale"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/12/Dietaroma-.png"
@@ -1180,7 +1182,7 @@
     "regularPrice": 45,
     "salePrice": null,
     "categories": [
-      "Compléments Alimentaires > Nutrition générale"
+      "Compléments alimentaires > Nutrition générale"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/12/Suprabiotique.png"
@@ -1193,7 +1195,7 @@
     "regularPrice": 40,
     "salePrice": null,
     "categories": [
-      "Corps > Soins Cicatrisants"
+      "Soins du visage > Soins Cicatrisants"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/12/Addax-Expert.png"
@@ -1206,7 +1208,7 @@
     "regularPrice": 187,
     "salePrice": null,
     "categories": [
-      "Corps > Crèmes Réparatrices"
+      "Soins du visage > Crèmes Réparatrices"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/12/Addax-Expert-1.png"
@@ -1219,7 +1221,7 @@
     "regularPrice": 105,
     "salePrice": null,
     "categories": [
-      "Corps > Soins Peau Irritée"
+      "Soins du visage > Soins Peau Irritée"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/12/Addax-Expert-2.png"
@@ -1232,7 +1234,7 @@
     "regularPrice": 800,
     "salePrice": null,
     "categories": [
-      "Soins Cheveux > Anti-Chute"
+      "Soins des cheveux > Anti-Chute"
     ],
     "images": [
       "https://para-daris.ma/wp-content/uploads/2025/12/ACCU-CHEK-3.png"
