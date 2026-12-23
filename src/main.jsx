@@ -4,6 +4,7 @@ import "@fontsource-variable/plus-jakarta-sans";
 import "./style.css";
 import "./editorial.css";
 import { Atmosphere, useGallery, usePanel, scrollBehavior } from "./Glass";
+import "./fetes.css";
 import { Atelier, Services, Benefits } from "./Atelier";
 import { Eye, Check, MapPin } from "lucide-react";
 import {
@@ -42,7 +43,26 @@ import {
 
 const money = (n) =>
   n.toLocaleString("fr-MA", { maximumFractionDigits: 2 }) + " DH";
-const wa = "https://wa.me/212600000000";
+const wa = "https://wa.me/212633137906";
+function ContactLinks() {
+  return (
+    <div className="contact-links">
+      <a href="tel:+212633137906" aria-label="Appeler le +212 633-137906">
+        <Phone size={16} />
+        <bdi>+212 633-137906</bdi>
+      </a>
+      <a
+        href={wa}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="WhatsApp au +212 633-137906"
+      >
+        <MessageCircle size={17} />
+        WhatsApp
+      </a>
+    </div>
+  );
+}
 const slides = [
   [
     "L’art du soin,",
@@ -82,14 +102,46 @@ function useSaved(key, initial) {
   return [value, set];
 }
 function Logo() {
+  const id = React.useId();
   return (
-    <img
-      className="logo"
-      src={import.meta.env.BASE_URL + "logo.svg?v=2"}
-      alt="Daris Parapharmacie"
-      width="160"
-      height="75"
-    />
+    <span className="daris-mark">
+      <img
+        className="logo"
+        src={import.meta.env.BASE_URL + "logo.svg?v=2"}
+        alt="Daris Parapharmacie"
+        width="160"
+        height="75"
+      />
+      <svg aria-hidden="true" className="bonnet" viewBox="0 0 72 54">
+        <defs>
+          <linearGradient id={id} x1="0" y1="0" x2="0.9" y2="0.5">
+            <stop stopColor="#8f1b30" />
+            <stop offset=".65" stopColor="#dc3944" />
+            <stop offset="1" stopColor="#aa2032" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M9 35Q11 10 29 5Q42 1 62 31L19 43L24 20Q15 24 9 35Z"
+          fill={"url(#" + id + ")"}
+        />
+        <path
+          d="M19 41Q22 27 30 17Q27 29 36 36Z"
+          fill="#7d1425"
+          opacity=".55"
+        />
+        <path
+          d="M17 40Q35 28 60 26Q68 25 68 34Q68 39 62 39Q42 40 23 51Q15 54 13 47Q12 43 17 40"
+          fill="#fffdf6"
+          stroke="#e4cfab"
+          strokeWidth="1.5"
+        />
+        <circle cx="9" cy="34" r="8" fill="#fffdf6" stroke="#e4cfab" />
+        <path
+          d="M40 14L41.6 19L47 20L41.6 21.5L40 27L38.5 21.5L33 20L38.5 19Z"
+          fill="#ffe4a2"
+        />
+      </svg>
+    </span>
   );
 }
 function Modal({ close, drawer, children, modalRef: ref }) {
@@ -434,9 +486,12 @@ function App() {
     <div onErrorCapture={imageFallback}>
       <Atmosphere />
       <div className="announcement">
-        <Truck size={18} />
-        Livraison en 24 à 48 h au Maroc • Paiement à la livraison{" "}
-        <span> · DARIS2026 : −5 % dès 300 DH</span>
+        <button onClick={() => go("sale")}>
+          <Sparkles size={15} />
+          Offres de fin d’année · DARIS2026 · −5 % dès 300 DH
+          <Sparkles size={15} />
+        </button>
+        <span>Livraison en 24 à 48 h au Maroc • Paiement à la livraison</span>
       </div>
       <header>
         <div className="wrap top">
@@ -487,6 +542,7 @@ function App() {
               </div>
             )}
           </form>
+          <ContactLinks />
           <div className="actions">
             <button aria-label="Favoris" onClick={() => go("fav")}>
               <Heart />
@@ -594,6 +650,7 @@ function App() {
                 </button>
               </div>
             </section>
+            <Services wa={wa} />
             {heading("Nos catégories", "all")}
             <div className="categories">
               {categories.map((name, i) => (
@@ -610,7 +667,6 @@ function App() {
             {grid(featured.slice(0, 4), "selection")}
             {heading("Nos promotions", "sale")}
             {grid(promotions.slice(0, 4), "promotions")}
-            <Services wa={wa} />
             <section className="features">
               {[ShieldCheck, Banknote, Headset, Truck].map((Icon, i) => (
                 <a key={i} href={i === 2 ? wa : undefined}>
@@ -688,6 +744,13 @@ function App() {
             )}
           </>
         )}
+        <section id="contact" aria-labelledby="contact-title">
+          <div>
+            <h2 id="contact-title">Contactez-nous</h2>
+            <p>Livraison en 24 à 48 h au Maroc · Paiement à la livraison</p>
+          </div>
+          <ContactLinks />
+        </section>
       </main>
 
       <footer>
@@ -700,14 +763,7 @@ function App() {
           </div>
           <div>
             <b>Contact</b>
-            <a href={wa}>
-              <MessageCircle />
-              WhatsApp
-            </a>
-            <a href="tel:+212600000000">
-              <Phone />
-              <bdi>+212 600 000 000</bdi>
-            </a>
+            <ContactLinks />
           </div>
           <div>
             <b>Horaires</b>

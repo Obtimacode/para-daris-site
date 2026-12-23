@@ -1,0 +1,225 @@
+:root {
+  --berry: #9f263b;
+  --honey: #edcd90;
+}
+.daris-mark {
+  display: inline-block;
+  position: relative;
+  flex: none;
+  line-height: 0;
+}
+.bonnet,
+footer .bonnet {
+  position: absolute;
+  width: 29%;
+  height: auto;
+  left: -4%;
+  top: -9%;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 2px #60341825);
+}
+header .top {
+  height: 92px;
+}
+.announcement {
+  background: linear-gradient(110deg, #711829, #9e293c 52%, #781d30);
+  height: 36px;
+  gap: 22px;
+}
+.announcement button {
+  color: #fff9ea;
+  font-size: 12px;
+  gap: 10px;
+  letter-spacing: 0.015em;
+}
+.announcement button svg {
+  color: var(--honey);
+  margin: 0;
+}
+.announcement span {
+  border-left: 1px solid #fff4;
+  padding-left: 22px;
+  color: #fff2d9;
+  font-size: 11px;
+}
+.contact-links {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.contact-links a {
+  white-space: nowrap;
+  font-size: 13px;
+  gap: 7px;
+  min-height: 30px;
+  color: var(--green);
+}
+.contact-links a:hover {
+  color: var(--berry);
+}
+header .contact-links,
+footer .contact-links {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+header .search {
+  width: 40%;
+}
+footer .contact-links a {
+  margin-top: 5px;
+}
+#contact {
+  margin: 40px auto;
+  padding: 30px 4%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  border: 1px solid #ffffffbc;
+  border-radius: 22px;
+  background: linear-gradient(120deg, #fff9, #fff5e6ad);
+  box-shadow: var(--depth);
+}
+#contact h2 {
+  font-size: 36px;
+}
+#contact p {
+  font-size: 13px;
+  margin-top: 7px;
+}
+#contact .contact-links a {
+  padding: 12px 18px;
+  border: 1px solid #d1b16e87;
+  border-radius: 28px;
+  background: #fff9;
+}
+#contact .contact-links a:last-child {
+  background: var(--green);
+  color: white;
+}
+#soins {
+  margin-top: 38px;
+  scroll-margin-top: 200px;
+}
+#soins .kicker,
+.care a div,
+.discount {
+  color: var(--berry);
+}
+.ambient:after,
+.ambient:before {
+  content: "";
+  position: absolute;
+  inset: -40px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, #fff 1.6px, transparent 2px) 0 0/143px 171px,
+    radial-gradient(circle, #cb993f 1px, transparent 2px) 45px 33px/223px 201px;
+  opacity: 0.55;
+}
+.ambient:after {
+  background: none;
+  content: "✦";
+  color: #be913f;
+  font-size: 17px;
+  top: 15%;
+  left: 3%;
+  opacity: 0.46;
+  text-shadow:
+    29vw 4vh #fff,
+    62vw 15vh #d2a856,
+    92vw 30vh #b79044,
+    16vw 45vh #fff,
+    5vw 67vh #b79044,
+    47vw 58vh #fff,
+    80vw 75vh #b79044;
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .ambient:before {
+    animation: snowfall 22s ease-in-out infinite alternate;
+  }
+  @keyframes snowfall {
+    to {
+      transform: translate3d(10px, 30px, 0);
+    }
+  }
+  .contact-links a,
+  .announcement button,
+  .primary,
+  .buy,
+  article,
+  .care a:nth-child(n) {
+    transition:
+      transform 0.25s var(--ease),
+      opacity 0.25s;
+  }
+  .contact-links a:hover,
+  .announcement button:hover {
+    transform: translateY(-1px);
+  }
+  article:hover,
+  .care a:nth-child(n):hover {
+    border-color: #e1c58cb0;
+  }
+}
+@media (max-width: 1000px) {
+  .announcement span {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  header .top {
+    height: auto;
+    padding: 14px 0 8px;
+    gap: 5px;
+  }
+  header .search {
+    width: 100%;
+    order: 4;
+  }
+  header .contact-links {
+    order: 5;
+    width: 100%;
+    flex-direction: row;
+    justify-content: center;
+    gap: 20px;
+  }
+  header .contact-links a {
+    font-size: 12px;
+  }
+
+  #soins {
+    scroll-margin-top: 205px;
+  }
+}
+@media (max-width: 680px) {
+  footer .daris-mark {
+    grid-column: span 2;
+    justify-self: start;
+  }
+  .announcement button {
+    font-size: clamp(10px, 2.65vw, 12px);
+    gap: 6px;
+  }
+  #contact {
+    padding: 20px;
+    gap: 12px;
+  }
+  #contact .contact-links {
+    gap: 6px;
+  }
+  #contact .contact-links a {
+    font-size: 11px;
+    padding: 10px 9px;
+  }
+  footer .contact-links a {
+    font-size: 11px;
+    gap: 4px;
+  }
+  #soins {
+    margin-top: 26px;
+  }
+}
