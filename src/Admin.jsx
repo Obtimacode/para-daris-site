@@ -29,6 +29,7 @@ import { auth, db } from "./lib/firebase";
 import { categories, pricing } from "./data/products";
 import { productCollection, backup, readProducts } from "./catalog";
 import "./admin.css";
+import AdminImage, { inlineImage, fitsDocument } from "./AdminImage";
 
 const marker = doc(db, "catalogMeta", "productsImport");
 const dh = (n) =>
@@ -36,6 +37,7 @@ const dh = (n) =>
 const logo = import.meta.env.BASE_URL + "logo.svg";
 const clean = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 function validUrl(value) {
+  if (inlineImage(value)) return true;
   try {
     const url = new URL(value);
     return url.protocol === "https:" && !url.username && !url.password;
@@ -138,6 +140,8 @@ function Login() {
   );
 }
 function Editor({ product, onCancel, run, busy }) {
+  const [working, processing] = useState(false);
+  const [imageError, setImageError] = useState("");
   const [url, setUrl] = useState(product.images?.[0] || "");
   const [regular, setRegular] = useState(product.regularPrice ?? "");
   const [sale, setSale] = useState(product.salePrice ?? "");
@@ -147,7 +151,8 @@ function Editor({ product, onCancel, run, busy }) {
   const invalidUrl = !validUrl(url.trim());
   function save(e) {
     e.preventDefault();
-    if (invalid || invalidUrl) return;
+    if (working || busy || invalid || invalidUrl) return;
+    setImageError("");
     const data = Object.fromEntries(new FormData(e.currentTarget));
     const ref = editing
       ? doc(productCollection, String(product.id))
@@ -162,10 +167,25 @@ function Editor({ product, onCancel, run, busy }) {
       categories:
         original === data.category ? product.categories : [data.category],
     };
-    run(
-      () => (editing ? updateDoc(ref, row) : setDoc(ref, row)),
-      "Produit enregistré.",
-    );
+    if (!fitsDocument({ ...product, ...row })) {
+      setImageError(
+        "Fiche trop volumineuse. Réduisez la description ou choisissez une image plus légère.",
+      );
+      return;
+    }
+    run(async () => {
+      try {
+        await (editing ? updateDoc(ref, row) : setDoc(ref, row));
+      } catch (error) {
+        if (error.code === "permission-denied" && inlineImage(row.images[0])) {
+          setImageError(
+            "Firestore a refusé cet enregistrement. Vérifiez les autorisations pour les images intégrées ou utilisez un lien HTTPS.",
+          );
+          throw Error("inline-denied");
+        }
+        throw error;
+      }
+    }, "Produit enregistré.");
   }
   return (
     <form className="editor" onSubmit={save}>
@@ -190,19 +210,18 @@ function Editor({ product, onCancel, run, busy }) {
           ))}
         </select>
       </label>
-      <div className="image-field">
-        <label>
-          URL de l’image
-          <input
-            type="url"
-            required
-            placeholder="https://…"
-            value={url}
-            onChange={(e) => setUrl(e.target.value)}
-          />
-        </label>
-        <Picture url={url.trim()} />
-      </div>
+      <AdminImage
+        url={url}
+        working={working}
+        processing={processing}
+        busy={busy}
+        Picture={Picture}
+        change={(v) => {
+          setImageError("");
+          setUrl(v);
+        }}
+      />
+      {imageError && <p role="alert">{imageError}</p>}
       {url && invalidUrl && (
         <p role="alert">Utilisez une adresse HTTPS valide.</p>
       )}
@@ -245,7 +264,10 @@ function Editor({ product, onCancel, run, busy }) {
         <Amount regularPrice={regular} salePrice={sale} />
       )}
       <div className="tools">
-        <button disabled={busy || invalid || invalidUrl} className="primary">
+        <button
+          disabled={working || busy || invalid || invalidUrl}
+          className="primary"
+        >
           <Check size={18} />
           Enregistrer
         </button>
@@ -285,6 +307,7 @@ function Dashboard({ user }) {
       }
       await load();
     } catch (e) {
+      if (e.message === "inline-denied") return;
       if (e.message === "already") {
         setDone(true);
         setError("Import déjà effectué. Actualisez la liste.");
