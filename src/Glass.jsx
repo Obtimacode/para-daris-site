@@ -83,7 +83,7 @@ export function useGallery(signature) {
       { rootMargin: "0px 0px 32px 0px" },
     );
     const nodes = root.querySelectorAll(
-      ".heading, .categories, article, .care a, .features, .filters, #soins h2",
+      ".heading, .categories, article, .care a, .holiday, .features, .filters, #soins h2",
     );
     for (const item of nodes) {
       if (item.dataset.seen) continue;

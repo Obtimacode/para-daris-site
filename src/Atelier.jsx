@@ -104,7 +104,7 @@ export function Atelier({ image }) {
           <rect x="107" y="426" width="452" height="60" />
         </g>
       </svg>
-      <img src={image} alt="" />
+      <img src={image} fetchPriority="high" alt="" />
       <div className="seal">
         <ShieldCheck size={25} />
         <div>
@@ -122,7 +122,12 @@ export function Services({ wa }) {
       </div>
       <h2>Nos soins en institut</h2>
       <div className="care">
-        {["Laser", "Hijama", "Microneedling", "Onglerie"].map((name, i) => {
+        {[
+          ["laser", "Épilation définitive au laser"],
+          ["hijama", "Hijama thérapeutique"],
+          ["microneedling", "Soins visage & Microneedling"],
+          ["onglerie", "Onglerie professionnelle"],
+        ].map(([file, name], i) => {
           const Icon = [Sparkles, Droplet, Waves, Flower2][i];
           return (
             <a
@@ -133,15 +138,24 @@ export function Services({ wa }) {
                 wa +
                 "?text=" +
                 encodeURIComponent(
-                  "Bonjour Parapharmacie Daris, je souhaite réserver une séance de " +
+                  "Bonjour Parapharmacie Daris, je souhaite réserver un rendez-vous pour le soin : " +
                     name +
                     " à Nouaceur. Quelles sont vos disponibilités ?",
                 )
               }
             >
-              <div>
-                0{i + 1}
-                <Icon strokeWidth={1.2} />
+              <img
+                src={
+                  import.meta.env.BASE_URL + "images/services/" + file + ".webp"
+                }
+                width="880"
+                height="1100"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+              <div className="medal">
+                <Icon size={16} strokeWidth={1.4} /> 0{i + 1}
               </div>
               <h3>{name}</h3>
               <span>

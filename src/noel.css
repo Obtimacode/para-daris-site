@@ -1,0 +1,524 @@
+html,
+body {
+  overflow-x: clip;
+}
+#root {
+  overflow-x: clip;
+}
+.pine,
+.flakes,
+.flakes i,
+.announcement::after {
+  pointer-events: none;
+  user-select: none;
+}
+.pine {
+  position: absolute;
+  width: clamp(112px, 12vw, 182px);
+  top: -3px;
+  z-index: 1;
+}
+.pine.start {
+  left: -5px;
+}
+.pine.end {
+  right: -5px;
+  transform: scaleX(-1);
+}
+header > .pine {
+  width: 64px;
+  top: -7px;
+}
+header > .pine.start {
+  left: -9px;
+}
+header > .pine.end {
+  right: -9px;
+}
+header .daris-mark {
+  margin-left: 8px;
+}
+.daris-mark .bonnet {
+  width: 32%;
+  top: -13%;
+}
+.announcement {
+  position: relative;
+}
+.announcement:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -10px;
+  height: 20px;
+  z-index: 6;
+  background: radial-gradient(
+      circle,
+      #fffde1 1.5px,
+      #ffcf7a 2.5px,
+      #ffce6385 4px,
+      transparent 10px
+    )
+    center/49px 20px repeat-x;
+}
+.flakes {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 7;
+}
+.flakes i {
+  position: absolute;
+  inset: -220px -44px 0;
+  background:
+    radial-gradient(circle, #fff 1.5px, transparent 2.4px) 0 0/167px 200px,
+    radial-gradient(circle, #fff9 1px, transparent 2px) 57px 82px/203px 200px;
+  opacity: 0.65;
+}
+.flakes i:nth-child(2) {
+  background: radial-gradient(circle, #fff 2px, transparent 3px) 103px
+    49px/249px 200px;
+  opacity: 0.5;
+}
+.flakes i:nth-child(3) {
+  background: radial-gradient(circle, #fff 1.3px, transparent 2px) 16px
+    113px/104px 200px;
+  opacity: 0.45;
+}
+.ambient:before {
+  display: none;
+}
+.hero .copy {
+  z-index: 2;
+}
+.hero .tag {
+  margin-left: 16px;
+}
+#soins .care {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.3vw, 20px);
+}
+#soins .care a {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: stretch;
+  gap: 15px;
+  aspect-ratio: 0.74;
+  min-height: 340px;
+  padding: clamp(16px, 1.55vw, 24px);
+  border: 1px solid #fff9;
+  border-radius: 23px;
+  background: #25413a;
+  box-shadow: 0 12px 30px #3d241717;
+}
+.care img,
+.care a:before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.care a:before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    #2b150c15,
+    transparent 26%,
+    #17251d25 44%,
+    #132c26bb 71%,
+    #082923f7
+  );
+}
+#soins .medal {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font:
+    600 13px "Plus Jakarta Sans Variable",
+    sans-serif;
+  letter-spacing: 0.08em;
+  color: #fff9e8;
+  border: 1px solid #ffffff8a;
+  background: #18392d80;
+  backdrop-filter: blur(10px);
+  padding: 7px 12px;
+  border-radius: 25px;
+}
+#soins .care h3 {
+  font-size: clamp(25px, 2.35vw, 35px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: white;
+  margin: 0;
+  text-shadow: 0 2px 7px #0004;
+  text-wrap: balance;
+}
+#soins .care span,
+.holiday button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 8px;
+  border-radius: 25px;
+  background: #fffaf0;
+  color: #103d35;
+  border: 1px solid #ffffff90;
+  font-size: clamp(12px, 0.94vw, 14px);
+  font-weight: 700;
+}
+.holiday {
+  margin: 36px 0;
+  padding: 26px 3%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-radius: 22px;
+  color: #fff8e9;
+  background:
+    radial-gradient(ellipse at top left, #b73a46, transparent 65%),
+    linear-gradient(110deg, #862136, #551529);
+  box-shadow: 0 12px 28px #6c132515;
+}
+.holiday > svg {
+  color: #ffdb97;
+  flex: none;
+}
+.holiday div {
+  flex: 1;
+}
+.holiday h2 {
+  color: #fff4d6;
+  font-size: clamp(30px, 2.5vw, 39px);
+  line-height: 1.1;
+}
+.holiday p {
+  font-size: 13px;
+  margin-top: 6px;
+}
+.holiday strong {
+  border: 1px dashed #edcd90aa;
+  color: #ffe0a7;
+  padding: 10px 18px;
+  font-size: 16px;
+  letter-spacing: 0.12em;
+  border-radius: 12px;
+}
+.holiday button {
+  padding-inline: 20px;
+}
+#mobile-nav {
+  width: min(88vw, 370px);
+  margin: 0 auto 0 0;
+  max-height: 100dvh;
+  height: 100dvh;
+  border-radius: 0 23px 23px 0;
+}
+.nav-body {
+  min-height: 100%;
+  padding: 24px 20px;
+}
+#mobile-nav nav {
+  display: block;
+  margin-top: 15px;
+}
+#mobile-nav nav .wrap {
+  width: 100%;
+  display: block;
+}
+#mobile-nav nav button {
+  width: 100%;
+  min-height: 46px;
+  justify-content: flex-start;
+  font-size: 14px;
+  border-bottom: 1px solid #17504614;
+}
+#mobile-nav .contact-links {
+  margin-top: 16px;
+  align-items: start;
+}
+#mobile-nav .close,
+.drawer .close,
+.inside .close,
+.qty button,
+.arrows button {
+  width: 44px;
+  height: 44px;
+}
+.arrows button {
+  background: #fff9;
+}
+#contact .contact-links a,
+footer .contact-links a {
+  min-height: 44px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .announcement:after {
+    animation: twinkle 3.6s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle {
+    from {
+      opacity: 0.52;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  .flakes i {
+    animation: fall 13s linear infinite;
+  }
+  .flakes i:nth-child(2) {
+    animation-duration: 9s;
+    animation-delay: -4s;
+  }
+  .flakes i:nth-child(3) {
+    animation-duration: 19s;
+    animation-delay: -11s;
+  }
+  @keyframes fall {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(18px, 100px, 0);
+    }
+    100% {
+      transform: translate3d(0, 200px, 0);
+    }
+  }
+  .care img,
+  .product img {
+    transition: transform 0.75s var(--ease);
+  }
+  #soins .care span,
+  .holiday button,
+  nav button {
+    transition: transform 0.3s var(--ease);
+  }
+  #mobile-nav[open] {
+    animation: menuEntry 0.34s var(--ease);
+  }
+  @keyframes menuEntry {
+    from {
+      transform: translateX(-100%);
+      opacity: 0.5;
+    }
+  }
+  @media (hover: hover) {
+    .care a:is(:hover, :focus-visible) img,
+    article:hover .product img {
+      transform: scale(1.055);
+    }
+    #soins .care a:hover span,
+    .holiday button:hover,
+    nav button:hover {
+      transform: translateY(-2px);
+    }
+    .care a:hover::after,
+    article:hover::after {
+      animation: glint 1s ease-out;
+    }
+  }
+}
+@media (max-width: 1050px) {
+  #soins .care {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #soins .care a {
+    aspect-ratio: 1.08;
+    min-height: 310px;
+    padding: 22px;
+  }
+  #soins .care h3 {
+    font-size: 30px;
+  }
+  .holiday {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+  }
+  .holiday > svg {
+    display: none;
+  }
+  .hero > .pine {
+    width: 88px;
+  }
+}
+@media (max-width: 900px) {
+  header > .pine {
+    width: 48px;
+  }
+  .top .mobile,
+  .actions button {
+    min-width: 42px;
+    min-height: 42px;
+  }
+  header .contact-links a {
+    min-height: 39px;
+  }
+  header .top {
+    padding-bottom: 1px;
+  }
+  .top .search {
+    height: 43px;
+  }
+  header .contact-links {
+    gap: 20px;
+  }
+  .holiday {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    text-align: center;
+  }
+  .holiday div {
+    grid-column: 1/-1;
+  }
+  .flakes i:nth-child(3) {
+    display: none;
+  }
+  .care a:before {
+    background: linear-gradient(transparent 25%, #112c2385 57%, #062e28f5);
+  }
+}
+@media (max-width: 680px) {
+  header > .pine {
+    width: 36px;
+    top: -5px;
+  }
+  .hero > .pine {
+    width: 60px;
+  }
+  .hero .tag {
+    margin: 0;
+    font-size: 8px;
+  }
+  .flakes i:nth-child(2) {
+    display: none;
+  }
+  .flakes i {
+    opacity: 0.45;
+  }
+  .announcement:after {
+    background-size: 65px 20px;
+  }
+  .top .search input {
+    font-size: 14px;
+  }
+  .top .actions {
+    gap: 0;
+  }
+  .top .contact-links a {
+    font-size: 12px;
+    min-height: 40px;
+  }
+  #soins .care a {
+    min-height: 285px;
+    padding: 14px;
+    aspect-ratio: 0.84;
+  }
+  #soins .care h3 {
+    font-size: 24px;
+  }
+  #soins .care span {
+    font-size: 12px;
+    gap: 4px;
+  }
+  #soins .medal {
+    left: 12px;
+    top: 12px;
+  }
+  .holiday {
+    padding: 23px 15px;
+    gap: 12px;
+  }
+  .holiday strong,
+  .holiday button {
+    font-size: 12px;
+    padding-inline: 6px;
+    letter-spacing: 0.025em;
+  }
+  .holiday p {
+    font-size: 12px;
+  }
+  .arrows button {
+    height: 40px;
+    width: 40px;
+  }
+  .arrows {
+    gap: 3px;
+  }
+  .product h3 {
+    font-size: 14px;
+  }
+  article .buy {
+    font-size: 12px;
+    min-height: 44px;
+  }
+  .filters select {
+    font-size: 13px;
+    min-height: 44px;
+  }
+  .inside input,
+  .inside select,
+  .inside textarea {
+    font-size: 16px;
+  }
+  #contact .contact-links {
+    width: 100%;
+    justify-content: space-between;
+  }
+  #contact .contact-links a {
+    font-size: 12px;
+  }
+}
+@media (max-width: 520px) {
+  #soins .care {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  #soins .care a {
+    aspect-ratio: 1.06;
+    min-height: 300px;
+    padding: 20px;
+  }
+  #soins .care h3 {
+    font-size: 30px;
+  }
+  #soins .care span {
+    font-size: 14px;
+  }
+  #soins .care img {
+    object-position: center 30%;
+  }
+  #soins .medal {
+    left: 17px;
+    top: 17px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flakes {
+    display: none;
+  }
+}
+.hero > .pine.end {
+  right: 0;
+}
+#soins .care h3 {
+  line-height: 1.12;
+  padding-bottom: 0.13em;
+  margin-bottom: -0.13em;
+}
+@media (max-width: 420px) {
+  .top .search input {
+    font-size: 13px;
+  }
+}

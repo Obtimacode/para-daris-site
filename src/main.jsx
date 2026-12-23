@@ -5,6 +5,8 @@ import "./style.css";
 import "./editorial.css";
 import { Atmosphere, useGallery, usePanel, scrollBehavior } from "./Glass";
 import "./fetes.css";
+import "./noel.css";
+import { Snow, Corners, Holiday } from "./Noel";
 import { Atelier, Services, Benefits } from "./Atelier";
 import { Eye, Check, MapPin } from "lucide-react";
 import {
@@ -335,6 +337,41 @@ function imageFallback(event) {
     img.title = "Image indisponible";
   }
 }
+function MobileNav({ close, children }) {
+  const ref = React.useRef(null);
+  useEffect(() => {
+    const d = ref.current;
+    const media = matchMedia("(min-width:901px)");
+    d.showModal();
+    document.body.style.overflow = "hidden";
+    media.addEventListener("change", close);
+    return () => {
+      d.close();
+      document.body.style.overflow = "";
+      media.removeEventListener("change", close);
+    };
+  }, []);
+  return (
+    <dialog
+      ref={ref}
+      id="mobile-nav"
+      aria-label="Navigation"
+      onCancel={close}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) close();
+      }}
+    >
+      <div className="nav-body">
+        <button className="close" aria-label="Fermer le menu" onClick={close}>
+          <X />
+        </button>
+        <Logo />
+        <nav>{children}</nav>
+        <ContactLinks />
+      </div>
+    </dialog>
+  );
+}
 function App() {
   const [toast, notify] = useState(null);
   useEffect(() => {
@@ -482,9 +519,40 @@ function App() {
       </div>
     );
   }
+  const links = (
+    <div className="wrap">
+      {["Accueil", "Tous les produits", ...categories, "Promos"].map((t, i) => {
+        let to = ["home", "all", ...categories.keys(), "sale"][i];
+        return (
+          <button
+            key={t}
+            className={(cat === "all" ? page : cat) === to ? "active" : ""}
+            onClick={() => go(to)}
+          >
+            {i === 1 && <LayoutGrid size={17} />}
+            {to === "sale" && <Tags size={18} />}
+            {t}
+          </button>
+        );
+      })}
+      <button
+        onClick={() => {
+          go("home");
+          requestAnimationFrame(() =>
+            document
+              .getElementById("soins")
+              ?.scrollIntoView({ behavior: scrollBehavior() }),
+          );
+        }}
+      >
+        Nos soins
+      </button>
+    </div>
+  );
   return (
     <div onErrorCapture={imageFallback}>
       <Atmosphere />
+      <Snow />
       <div className="announcement">
         <button onClick={() => go("sale")}>
           <Sparkles size={15} />
@@ -494,10 +562,13 @@ function App() {
         <span>Livraison en 24 à 48 h au Maroc • Paiement à la livraison</span>
       </div>
       <header>
+        <Corners />
         <div className="wrap top">
           <button
             className="mobile"
             aria-label="Menu"
+            aria-expanded={menu}
+            aria-controls="mobile-nav"
             onClick={() => toggle(!menu)}
           >
             <Menu />
@@ -518,7 +589,7 @@ function App() {
             <Search size={21} />
             <input
               type="search"
-              placeholder="Rechercher un produit ou une marque…"
+              placeholder="Rechercher un produit, une marque…"
               value={q}
               onChange={(e) => search(e.target.value)}
               onKeyDown={(e) => {
@@ -562,45 +633,14 @@ function App() {
             </button>
           </div>
         </div>
-        <nav className={menu ? "shown" : ""}>
-          <div className="wrap">
-            {["Accueil", "Tous les produits", ...categories, "Promos"].map(
-              (t, i) => {
-                let to = ["home", "all", ...categories.keys(), "sale"][i];
-                return (
-                  <button
-                    key={t}
-                    className={
-                      (cat === "all" ? page : cat) === to ? "active" : ""
-                    }
-                    onClick={() => go(to)}
-                  >
-                    {i === 1 && <LayoutGrid size={17} />}
-                    {to === "sale" && <Tags size={18} />}
-                    {t}
-                  </button>
-                );
-              },
-            )}
-            <button
-              onClick={() => {
-                go("home");
-                requestAnimationFrame(() =>
-                  document
-                    .getElementById("soins")
-                    ?.scrollIntoView({ behavior: scrollBehavior() }),
-                );
-              }}
-            >
-              Nos soins
-            </button>
-          </div>
-        </nav>
+        <nav>{links}</nav>
+        {menu && <MobileNav close={() => toggle(false)}>{links}</MobileNav>}
       </header>
       <main ref={gallery} className="wrap">
         {page === "home" ? (
           <>
             <section className={"hero slide" + slide}>
+              <Corners />
               <Atelier
                 image={
                   [
@@ -651,6 +691,7 @@ function App() {
               </div>
             </section>
             <Services wa={wa} />
+            <Holiday open={() => go("sale")} />
             {heading("Nos catégories", "all")}
             <div className="categories">
               {categories.map((name, i) => (
