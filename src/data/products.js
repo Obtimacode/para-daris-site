@@ -1,172 +1,45 @@
+import records from "./products.json";
+
+const parent = (path) => path.split(" > ")[0];
 export const categories = [
-  "Visage",
-  "Cheveux",
-  "Solaires",
-  "Bébé",
-  "Compléments alimentaires",
+  ...new Set(records.flatMap((r) => r.categories.map(parent))),
 ];
-const rows = [
-  [
-    "CeraVe",
-    "Gel moussant peaux normales à grasses",
-    "Foaming Cleanser",
-    0,
-    149,
-    179,
-    "236 ml",
-    "Nettoie le visage et élimine les impuretés et l’excès de sébum.",
-    "Faire mousser sur la peau humide puis rincer.",
-    "Céramides, niacinamide, acide hyaluronique",
-  ],
-  [
-    "La Roche-Posay",
-    "Anthelios fluide invisible SPF 50+",
-    "Anthelios UVMune 400",
-    2,
-    189,
-    235,
-    "50 ml",
-    "Fluide solaire léger au fini invisible pour le visage.",
-    "Appliquer généreusement avant l’exposition et renouveler régulièrement, notamment après la baignade.",
-    "Filtres UV, Mexoryl 400",
-  ],
-  [
-    "Bioderma",
-    "Sensibio H2O eau micellaire",
-    "Sensibio H2O",
-    0,
-    139,
-    0,
-    "250 ml",
-    "Eau micellaire démaquillante pour les peaux sensibles.",
-    "Passer délicatement un coton imbibé sur le visage.",
-    "Eau purifiée, extrait de concombre, mannitol",
-  ],
-  [
-    "Vichy",
-    "Dercos shampooing antipelliculaire",
-    "Dercos",
-    1,
-    159,
-    199,
-    "200 ml",
-    "Shampooing pour le cuir chevelu et les cheveux normaux à gras.",
-    "Masser sur le cuir chevelu mouillé et rincer selon les indications du flacon.",
-    "Disulfure de sélénium, acide salicylique",
-  ],
-  [
-    "La Roche-Posay",
-    "Sérum éclat à la vitamine C",
-    "Pure Vitamin C10",
-    0,
-    349,
-    399,
-    "30 ml",
-    "Sérum léger pour les teints ternes.",
-    "Appliquer sur le visage propre en évitant le contour des yeux. Compléter avec une protection solaire.",
-    "Vitamine C, acide salicylique",
-  ],
-  [
-    "Mustela",
-    "Gel lavant doux corps et cheveux",
-    "Gel Lavant Doux",
-    3,
-    119,
-    0,
-    "500 ml",
-    "Gel moussant doux pour la toilette quotidienne de bébé.",
-    "Faire mousser sur les cheveux et le corps mouillés, puis rincer.",
-    "Glycérine, extrait d’avocat",
-  ],
-  [
-    "Solgar",
-    "Vitamine C 500 mg",
-    "Vitamin C",
-    4,
-    179,
-    0,
-    "100 comprimés",
-    "Complément alimentaire à base de vitamine C.",
-    "Respecter la dose indiquée sur l’emballage et demander conseil au pharmacien.",
-    "Acide ascorbique",
-  ],
-  [
-    "Avène",
-    "Crème solaire SPF 50+",
-    "Crème solaire",
-    2,
-    169,
-    210,
-    "50 ml",
-    "Crème solaire pour les peaux sèches du visage.",
-    "Appliquer généreusement avant l’exposition et renouveler régulièrement.",
-    "Eau thermale d’Avène, filtres solaires",
-  ],
-  [
-    "Klorane",
-    "Shampooing doux à l’avoine",
-    "Avoine",
-    1,
-    105,
-    0,
-    "200 ml",
-    "Shampooing pour un lavage tout en douceur.",
-    "Répartir sur les cheveux humides, masser puis rincer.",
-    "Extrait d’avoine",
-  ],
-  [
-    "Mustela",
-    "Hydra Bébé lait corps",
-    "Hydra Bébé",
-    3,
-    129,
-    149,
-    "300 ml",
-    "Lait hydratant léger pour la peau de bébé après le bain.",
-    "Masser délicatement sur la peau propre et sèche.",
-    "Huile de tournesol, extrait d’avocat",
-  ],
-  [
-    "Solgar",
-    "Citrate de magnésium",
-    "Magnesium Citrate",
-    4,
-    239,
-    0,
-    "60 comprimés",
-    "Complément alimentaire à base de magnésium sous forme de citrate.",
-    "Suivre les instructions sur l’emballage et demander conseil au pharmacien.",
-    "Citrate de magnésium",
-  ],
-  [
-    "CeraVe",
-    "Crème hydratante peaux sèches",
-    "Moisturising Cream",
-    0,
-    185,
-    0,
-    "340 g",
-    "Crème riche sans parfum pour le visage et le corps.",
-    "Appliquer sur peau propre selon les besoins.",
-    "Céramides, acide hyaluronique",
-  ],
+export const filters = [
+  ...categories,
+  ...new Set(
+    records.flatMap((r) => r.categories.filter((c) => c.includes(" > "))),
+  ),
 ];
-export const products = rows.map(
-  (
-    [brand, name, line, cat, price, old, size, desc, usage, ingredients],
-    id,
-  ) => ({
-    id,
-    brand,
-    name,
-    line,
-    cat,
+
+function plainText(value) {
+  return value
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\\[rn]/g, " ")
+    .replaceAll("&amp;", "&")
+    .replaceAll("&gt;", ">")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+export const products = records.map((r) => {
+  const price = r.salePrice ?? r.regularPrice;
+  return {
+    ...r,
     price,
-    old,
-    size,
-    desc,
-    usage,
-    ingredients,
-    image: import.meta.env.BASE_URL + "p" + id + ".webp",
-  }),
+    old: price < r.regularPrice ? r.regularPrice : null,
+    image: r.images[0],
+    group: parent(r.categories[0]),
+    desc: plainText(r.shortDescription),
+    filterIds: r.categories.flatMap((path) => [
+      filters.indexOf(path),
+      filters.indexOf(parent(path)),
+    ]),
+  };
+});
+export const maxPrice = Math.ceil(
+  Math.max(...products.map((p) => p.regularPrice)),
+);
+export const promotions = products.filter((p) => p.old);
+export const solar = filters.findIndex((c) => c.includes("Protection Solaire"));
+export const featured = categories.map((_, i) =>
+  products.find((p) => p.filterIds.includes(i)),
 );

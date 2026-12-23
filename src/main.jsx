@@ -6,7 +6,15 @@ import "./editorial.css";
 import { Atmosphere, useGallery, usePanel, scrollBehavior } from "./Glass";
 import { Atelier, Services, Benefits } from "./Atelier";
 import { Eye, Check, MapPin } from "lucide-react";
-import { products, categories } from "./data/products";
+import {
+  products,
+  categories,
+  filters,
+  promotions,
+  maxPrice,
+  solar,
+  featured,
+} from "./data/products";
 import {
   Truck,
   Heart,
@@ -48,7 +56,7 @@ const slides = [
     "sous le soleil",
     "Choisissez la protection solaire qui convient à votre peau.",
     "Voir les solaires",
-    2,
+    solar,
   ],
   [
     "Vos essentiels",
@@ -154,16 +162,7 @@ function Checkout({ items, total, discount, subtotal, complete }) {
     const message = [
       "Nouvelle commande Para Daris " + id,
       ...items.map(
-        ({ p, n }) =>
-          p.brand +
-          " " +
-          p.name +
-          " (" +
-          p.size +
-          ") × " +
-          n +
-          " = " +
-          money(p.price * n),
+        ({ p, n }) => p.name + " × " + n + " = " + money(p.price * n),
       ),
       ...(discount
         ? [
@@ -277,6 +276,13 @@ function Savings({ subtotal, discount }) {
     </>
   );
 }
+function imageFallback(event) {
+  const img = event.target;
+  if (img instanceof HTMLImageElement && !img.src.endsWith("/logo.svg")) {
+    img.src = import.meta.env.BASE_URL + "logo.svg";
+    img.title = "Image indisponible";
+  }
+}
 function App() {
   const [toast, notify] = useState(null);
   useEffect(() => {
@@ -289,7 +295,7 @@ function App() {
   const [page, setPage] = useState("home"),
     [cat, category] = useState("all"),
     [sort, order] = useState("top"),
-    [max, limit] = useState(350);
+    [max, limit] = useState(maxPrice);
   const [q, search] = useState(""),
     [term, setTerm] = useState(""),
     [menu, toggle] = useState(false);
@@ -317,7 +323,7 @@ function App() {
     search("");
     setTerm(query);
     order("top");
-    limit(350);
+    limit(maxPrice);
     show(null);
     toggle(false);
     window.scrollTo(0, 0);
@@ -334,15 +340,13 @@ function App() {
       .toLowerCase()
       .replace(/[^\p{L}\p{N}]/gu, "");
   const match = (p, t) =>
-    clean([p.brand, p.name, p.line, categories[p.cat]].join(" ")).includes(
-      clean(t),
-    );
+    clean([p.name, ...p.categories, p.desc].join(" ")).includes(clean(t));
   const results = products.filter((p) => match(p, q));
   const list = products
     .filter(
       (p) =>
         match(p, term) &&
-        (cat === "all" || cat === p.cat) &&
+        (cat === "all" || p.filterIds.includes(cat)) &&
         p.price <= max &&
         (page !== "sale" || p.old) &&
         (page !== "fav" || fav.includes(p.id)),
@@ -389,11 +393,9 @@ function App() {
               <Eye size={17} /> <span>Aperçu rapide</span>
             </button>
             <button className="product" onClick={() => open(p)}>
-              <img src={p.image} alt={p.line} />
-              <small>{p.brand}</small>
-              <h3>
-                {p.name} – {p.size}
-              </h3>
+              <img src={p.image} loading="lazy" alt={p.name} />
+              <small>{p.group}</small>
+              <h3>{p.name}</h3>
             </button>
             <Price p={p} />
             <button
@@ -429,7 +431,7 @@ function App() {
     );
   }
   return (
-    <>
+    <div onErrorCapture={imageFallback}>
       <Atmosphere />
       <div className="announcement">
         <Truck size={18} />
@@ -508,7 +510,7 @@ function App() {
           <div className="wrap">
             {["Accueil", "Tous les produits", ...categories, "Promos"].map(
               (t, i) => {
-                let to = ["home", "all", 0, 1, 2, 3, 4, "sale"][i];
+                let to = ["home", "all", ...categories.keys(), "sale"][i];
                 return (
                   <button
                     key={t}
@@ -518,7 +520,7 @@ function App() {
                     onClick={() => go(to)}
                   >
                     {i === 1 && <LayoutGrid size={17} />}
-                    {i === 7 && <Tags size={18} />}
+                    {to === "sale" && <Tags size={18} />}
                     {t}
                   </button>
                 );
@@ -543,7 +545,15 @@ function App() {
         {page === "home" ? (
           <>
             <section className={"hero slide" + slide}>
-              <Atelier slide={slide} />
+              <Atelier
+                image={
+                  [
+                    featured[0],
+                    products.find((p) => p.filterIds.includes(solar)),
+                    promotions[0],
+                  ][slide]?.image
+                }
+              />
               <div className="copy" key={slide}>
                 <div className="tag">
                   <MapPin size={15} /> Parapharmacie Daris · Nouaceur
@@ -592,14 +602,14 @@ function App() {
                     {name}
                     <ArrowRight size={19} />
                   </span>
-                  <img alt="" src={products[[4, 3, 7, 5, 6][i]].image} />
+                  <img alt="" src={featured[i].image} />
                 </button>
               ))}
             </div>
-            {heading("Meilleures ventes", "all")}
-            {grid(products.slice(0, 4), "bestsellers")}
+            {heading("Notre sélection", "all")}
+            {grid(featured.slice(0, 4), "selection")}
             {heading("Nos promotions", "sale")}
-            {grid(products.filter((p) => p.old).slice(-4), "promotions")}
+            {grid(promotions.slice(0, 4), "promotions")}
             <Services wa={wa} />
             <section className="features">
               {[ShieldCheck, Banknote, Headset, Truck].map((Icon, i) => (
@@ -640,7 +650,7 @@ function App() {
                 }
               >
                 <option value="all">Toutes les catégories</option>
-                {categories.map((c, i) => (
+                {filters.map((c, i) => (
                   <option key={c} value={i}>
                     {c}
                   </option>
@@ -651,7 +661,7 @@ function App() {
                 <input
                   type="range"
                   min="0"
-                  max="350"
+                  max={maxPrice}
                   value={max}
                   onChange={(e) => limit(+e.target.value)}
                 />
@@ -661,7 +671,7 @@ function App() {
                 value={sort}
                 onChange={(e) => order(e.target.value)}
               >
-                <option value="top">Meilleures ventes</option>
+                <option value="top">Notre sélection</option>
                 <option value="low">Prix croissant</option>
                 <option value="high">Prix décroissant</option>
               </select>
@@ -713,7 +723,7 @@ function App() {
         <div role="status" key={toast.p.id} className="toast">
           <Check size={18} />
           <span>
-            {toast.n} × {toast.p.brand} · Ajouté au panier
+            {toast.n} × {toast.p.name} · Ajouté au panier
           </span>
           <button
             onClick={() => {
@@ -811,20 +821,13 @@ function App() {
             </div>
           ) : (
             <div className="details">
-              <img src={panel.image} />
+              <img src={panel.image} alt={panel.name} />
               <div>
-                <small>
-                  {panel.brand} · {panel.line}
-                </small>
-                <h2>
-                  {panel.name} – {panel.size}
-                </h2>
+                <small>{panel.categories.join(" · ")}</small>
+                <h2>{panel.name}</h2>
                 <Price p={panel} />
                 <p>{panel.desc}</p>
-                <b>Conseils d’utilisation</b>
-                <p>{panel.usage}</p>
-                <b>Ingrédients clés</b>
-                <p>{panel.ingredients}</p>
+
                 <div className="flex flex-wrap gap-3 mt-5">
                   <Quantity n={qty} set={setQty} />
                   <button
@@ -839,7 +842,7 @@ function App() {
           )}
         </Modal>
       )}
-    </>
+    </div>
   );
 }
 createRoot(document.getElementById("root")).render(<App />);

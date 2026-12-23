@@ -442,3 +442,86 @@ progress::-webkit-progress-value {
     transform: none;
   }
 }
+
+/* Catalogue WooCommerce */
+nav .wrap {
+  gap: 10px;
+}
+nav button {
+  font-size: clamp(11px, 0.92vw, 13px);
+  line-height: 1.3;
+}
+nav button:nth-child(8) {
+  color: inherit;
+}
+nav button:nth-last-child(2) {
+  color: #8d6c34;
+}
+@media (min-width: 901px) and (max-width: 1150px) {
+  nav button {
+    max-width: 105px;
+  }
+  nav button svg {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  nav.shown {
+    max-height: 55dvh;
+    overflow-y: auto;
+  }
+}
+.categories button:nth-child(n) img {
+  width: clamp(90px, 9vw, 125px);
+}
+.categories button:nth-child(n) span {
+  font-size: 13px;
+}
+.product img,
+.details img,
+.row img,
+.results img {
+  object-fit: contain;
+}
+.details img {
+  max-height: 320px;
+}
+.results img,
+.row img {
+  flex-shrink: 0;
+}
+.results {
+  max-height: 56dvh;
+  overflow: auto;
+}
+.results button {
+  font-size: 12px;
+}
+.toast span,
+.product h3 {
+  overflow-wrap: anywhere;
+}
+.toast span {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+@media (max-width: 680px) {
+  .filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .filters select {
+    min-width: 0;
+  }
+  .categories button:nth-child(n) {
+    min-width: 116px;
+  }
+  .results {
+    padding: 8px;
+  }
+  .results button {
+    gap: 5px;
+    font-size: 11px;
+  }
+}
