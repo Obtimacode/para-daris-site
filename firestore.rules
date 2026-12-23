@@ -1,0 +1,34 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+   function manager() {
+     return request.auth != null
+       && request.auth.token.firebase.sign_in_provider == "password"
+       && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true;
+   }
+   match /admins/{uid} {
+     allow get: if request.auth != null && request.auth.uid == uid;
+     allow write: if false;
+   }
+   match /products/{id} {
+     allow read: if true;
+     allow create, update: if manager()
+       && request.resource.data.name is string
+       && request.resource.data.name.size() > 0
+       && request.resource.data.regularPrice is number
+       && request.resource.data.regularPrice > 0
+       && request.resource.data.categories is list
+       && request.resource.data.categories.size() > 0
+       && request.resource.data.images is list
+       && request.resource.data.images[0].matches('https://.+')
+       && (request.resource.data.get('salePrice',null) == null
+         || (request.resource.data.salePrice is number
+           && request.resource.data.salePrice > 0
+           && request.resource.data.salePrice < request.resource.data.regularPrice));
+     allow delete: if manager();
+   }
+   match /catalogMeta/productsImport {
+     allow get, create: if manager();
+   }
+ }
+}

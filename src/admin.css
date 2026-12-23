@@ -1,0 +1,178 @@
+.admin {
+  min-height: 100dvh;
+  padding: clamp(16px, 4vw, 55px);
+  background:
+    radial-gradient(circle at 15% 4%, #cee8de, transparent 48%), #faf9f5;
+  color: #193e39;
+}
+.admin h1 {
+  font-size: clamp(42px, 6vw, 64px);
+}
+.admin h2 {
+  font-size: 36px;
+}
+.admin .login-box,
+.admin .editor,
+.admin ul,
+.admin-search {
+  background: #fffe;
+  border: 1px solid #dde6df;
+  border-radius: 22px;
+  box-shadow: 0 12px 40px #103b3010;
+}
+.admin .login-box,
+.admin .editor {
+  display: grid;
+  gap: 18px;
+  padding: clamp(18px, 4vw, 42px);
+  max-width: 710px;
+  margin: 18px auto;
+}
+.admin .login-box {
+  max-width: 430px;
+  margin: 6vh auto;
+}
+.admin .login-box img,
+.admin-top img {
+  width: 132px;
+}
+.admin .login-box small,
+.admin-top,
+.admin-title,
+.admin .tools,
+.admin-search,
+.admin .amount {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.admin .login-box h1 {
+  margin: 0;
+}
+.admin button {
+  font-size: 14px;
+  min-height: 44px;
+  padding: 10px 15px;
+  border: 1px solid #cddbd6;
+  border-radius: 24px;
+  background: white;
+}
+.admin button.primary {
+  background: #0b4f4a;
+}
+.admin button:hover:not(:disabled) {
+  background: #15594e;
+  color: white;
+}
+.admin .desk {
+  max-width: 1120px;
+  margin: auto;
+}
+.admin-top,
+.admin-title {
+  justify-content: space-between;
+}
+.admin-top {
+  border-bottom: 1px solid #1d4a4730;
+  padding-bottom: 18px;
+}
+.admin-search {
+  padding: 14px 20px;
+  margin: 16px 0;
+  flex-wrap: nowrap;
+}
+.admin-search input {
+  min-width: 0;
+  flex: 1;
+  outline-color: #0b4f4a;
+}
+.admin-search b {
+  font-size: 13px;
+}
+.admin li,
+.admin .image-field,
+.admin .prices {
+  display: grid;
+  align-items: center;
+  gap: 14px;
+  grid-template-columns: 72px minmax(0, 1fr) 190px auto;
+}
+.admin li {
+  padding: 16px;
+  border-bottom: 1px solid #dde6df;
+  overflow-wrap: anywhere;
+}
+.admin li:last-child {
+  border: 0;
+}
+.admin li img,
+.admin .image-field img {
+  width: 70px;
+  height: 76px;
+  object-fit: contain;
+}
+.admin .prices {
+  grid-template-columns: 1fr 1fr;
+}
+.admin .image-field {
+  grid-template-columns: minmax(0, 1fr) 80px;
+}
+.admin .amount {
+  gap: 5px 9px;
+}
+.admin .amount em {
+  font-size: 12px;
+  color: #8e2339;
+  font-weight: 650;
+}
+.admin [role="alert"] {
+  color: #8b2037;
+  overflow-wrap: anywhere;
+}
+.admin [role="status"] {
+  color: #0b4f4a;
+}
+.admin li button {
+  width: 44px;
+  padding: 0;
+}
+.admin li button:last-child {
+  color: #962b3c;
+}
+.admin li button:last-child:hover {
+  background: #ffe4e8;
+}
+@media (max-width: 760px) {
+  .admin li {
+    grid-template-columns: 62px minmax(0, 1fr);
+    font-size: 14px;
+  }
+  .admin li .amount {
+    grid-column: 1/-1;
+  }
+  .admin li .tools {
+    grid-column: 1/-1;
+    justify-content: end;
+  }
+  .admin .prices {
+    grid-template-columns: 1fr;
+  }
+  .admin .tools {
+    gap: 6px;
+  }
+  .admin label {
+    min-width: 0;
+  }
+  .admin input {
+    min-width: 0;
+    font-size: 16px;
+  }
+  .admin-top img {
+    width: 100px;
+  }
+  .admin button {
+    padding-inline: 11px;
+    font-size: 13px;
+  }
+}

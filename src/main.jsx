@@ -11,15 +11,8 @@ import "./refine.css";
 import { Snow, Corners, Holiday } from "./Noel";
 import { Atelier, Services, Benefits } from "./Atelier";
 import { Eye, Check, MapPin, Footprints, Droplet } from "lucide-react";
-import {
-  products,
-  categories,
-  filters,
-  promotions,
-  maxPrice,
-  solar,
-  featured,
-} from "./data/products";
+import { categories, makeCatalog } from "./data/products";
+import { loadShop } from "./catalog";
 import {
   Truck,
   Heart,
@@ -66,7 +59,7 @@ function ContactLinks() {
     </div>
   );
 }
-const slides = [
+const buildSlides = (solar) => [
   [
     "L’art du soin,",
     "au quotidien.",
@@ -79,7 +72,7 @@ const slides = [
     "sous le soleil",
     "Choisissez la protection solaire qui convient à votre peau.",
     "Voir les solaires",
-    solar,
+    solar >= 0 ? solar : 1,
   ],
   [
     "Vos essentiels",
@@ -397,7 +390,9 @@ function MobileNav({ close, children }) {
     </dialog>
   );
 }
-function App() {
+function App({ catalog }) {
+  const { products, filters, maxPrice, promotions, solar, featured } = catalog;
+  const slides = buildSlides(solar);
   const [toast, notify] = useState(null);
   useEffect(() => {
     if (!toast) return;
@@ -498,7 +493,7 @@ function App() {
             </button>
             {!!p.old && (
               <span className="discount" dir="ltr">
-                -{Math.round(100 * (1 - p.price / p.old))}%
+                -{p.percent}%
               </span>
             )}
             <button
@@ -518,6 +513,9 @@ function App() {
               <h3>{p.name}</h3>
             </button>
             <Price p={p} />
+            {p.old && (
+              <span className="saving">Économie de {money(p.saving)}</span>
+            )}
             <button
               className="buy"
               data-added={toast?.p.id === p.id}
@@ -675,9 +673,11 @@ function App() {
               <Atelier
                 image={
                   [
-                    featured[0],
-                    products.find((p) => p.filterIds.includes(solar)),
-                    promotions[0],
+                    featured[0] ?? products[0],
+                    products.find((p) => p.filterIds.includes(solar)) ??
+                      featured[1] ??
+                      products[0],
+                    promotions[0] ?? products[0],
                   ][slide]?.image
                 }
               />
@@ -731,7 +731,7 @@ function App() {
                     {name}
                     <ArrowRight size={19} />
                   </span>
-                  {i === 7 || !featured[i] ? (
+                  {!featured[i] ? (
                     <b className="category-symbol" aria-hidden="true">
                       {i === 7 ? <Droplet /> : <Footprints />}
                     </b>
@@ -742,8 +742,14 @@ function App() {
               ))}
             </div>
             {heading("Notre sélection", "all")}
-            {grid(featured.filter(Boolean).slice(0, 4), "selection")}
-            {heading("Nos promotions", "sale")}
+            {grid(
+              [...new Set([...featured.filter(Boolean), ...products])].slice(
+                0,
+                4,
+              ),
+              "selection",
+            )}
+            {promotions.length > 0 && heading("Nos promotions", "sale")}
             {grid(promotions.slice(0, 4), "promotions")}
             <section className="features">
               {[ShieldCheck, Banknote, Headset, Truck].map((Icon, i) => (
@@ -994,4 +1000,45 @@ function App() {
     </div>
   );
 }
-createRoot(document.getElementById("root")).render(<App />);
+
+const Admin = React.lazy(() => import("./Admin"));
+function Shop() {
+  const [catalog, setCatalog] = useState(null);
+  useEffect(() => {
+    let active = true;
+    loadShop().then((records) => {
+      if (active) setCatalog(makeCatalog(records));
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+  return catalog ? <App catalog={catalog} /> : <Loading />;
+}
+function Loading() {
+  return (
+    <div className="shop-loading" role="status">
+      <Logo />
+      <p>Chargement…</p>
+    </div>
+  );
+}
+function Router() {
+  const [hash, setHash] = useState(location.hash);
+  useEffect(() => {
+    const change = () => {
+      setHash(location.hash);
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener("hashchange", change);
+    return () => window.removeEventListener("hashchange", change);
+  }, []);
+  return hash === "#/admin" ? (
+    <React.Suspense fallback={<Loading />}>
+      <Admin />
+    </React.Suspense>
+  ) : (
+    <Shop />
+  );
+}
+createRoot(document.getElementById("root")).render(<Router />);
