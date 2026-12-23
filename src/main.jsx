@@ -6,6 +6,8 @@ import "./editorial.css";
 import { Atmosphere, useGallery, usePanel, scrollBehavior } from "./Glass";
 import "./fetes.css";
 import "./noel.css";
+import { StoreInfo, Trust, topics } from "./Trust";
+import "./refine.css";
 import { Snow, Corners, Holiday } from "./Noel";
 import { Atelier, Services, Benefits } from "./Atelier";
 import { Eye, Check, MapPin, Footprints, Droplet } from "lucide-react";
@@ -36,7 +38,6 @@ import {
   Trash2,
   CheckCircle,
   Phone,
-  Clock,
   MessageCircle,
   Menu,
   Sparkles,
@@ -214,19 +215,35 @@ function Checkout({ items, total, discount, subtotal, complete }) {
         .padStart(10, "0")
         .slice(-7);
     const message = [
-      "Nouvelle commande Para Daris " + id,
+      "*Parapharmacie Daris · Commande " + id + "*",
+      "",
+      "*Articles*",
       ...items.map(
-        ({ p, n }) => p.name + " × " + n + " = " + money(p.price * n),
+        ({ p, n }) =>
+          "• " +
+          p.name +
+          " — " +
+          n +
+          " × " +
+          money(p.price) +
+          " = " +
+          money(p.price * n),
       ),
-      ...(discount
-        ? [
-            "Sous-total : " + money(subtotal),
-            "DARIS2026 (−5 %) : −" + money(discount),
-          ]
-        : []),
-      ...(subtotal >= 800 ? ["Livraison offerte"] : []),
-      "Total : " + money(total),
+      "",
+      "*Récapitulatif*",
+      "Sous-total : " + money(subtotal),
+      discount
+        ? "DARIS2026 (−5 %) : −" + money(discount)
+        : "DARIS2026 : non applicable (dès 300 DH)",
+      subtotal >= 800
+        ? "Livraison offerte : 0 DH"
+        : "Livraison : frais à confirmer avant validation",
+      (subtotal >= 800 ? "*Total à régler : " : "*Total hors livraison : ") +
+        money(total) +
+        "*",
       "Paiement à la livraison",
+      "",
+      "*Coordonnées de livraison*",
       "Nom : " + data.name,
       "Ville : " + (data.other || data.city),
       "Téléphone : " + data.phone,
@@ -254,7 +271,7 @@ function Checkout({ items, total, discount, subtotal, complete }) {
           <option disabled value="">
             Choisissez une ville
           </option>
-          {"Casablanca,Rabat,Marrakech,Tanger,Fès,Agadir,Salé,Meknès,Oujda,Tétouan,Kénitra,El Jadida,Safi,Mohammédia"
+          {"Nouaceur,Casablanca,Rabat,Marrakech,Tanger,Fès,Agadir,Salé,Meknès,Oujda,Tétouan,Kénitra,El Jadida,Safi,Mohammédia"
             .split(",")
             .map((c) => (
               <option key={c}>{c}</option>
@@ -301,14 +318,18 @@ function Checkout({ items, total, discount, subtotal, complete }) {
           </p>
         ))}
         <Savings {...{ subtotal, discount }} />
-        <b>Total {money(total)}</b>
+        <b>
+          {subtotal >= 800 ? "Total à régler" : "Total hors livraison"} ·{" "}
+          {money(total)}
+        </b>
       </div>
       <p>
-        Paiement à la livraison. WhatsApp va s’ouvrir pour vous permettre
-        d’envoyer votre commande.
+        Vos coordonnées et votre panier seront transmis à WhatsApp à l’ouverture
+        du lien. Envoyez le message à Daris pour demander confirmation. Paiement
+        à la livraison.
       </p>
       <button className="primary">
-        Confirmer la commande <MessageCircle />
+        Continuer sur WhatsApp <MessageCircle />
       </button>
     </form>
   );
@@ -326,7 +347,11 @@ function Savings({ subtotal, discount }) {
           </p>
         </div>
       )}
-      {subtotal >= 800 && <p>Livraison offerte</p>}
+      <p className="delivery-line">
+        {subtotal >= 800
+          ? "Livraison offerte · 0 DH"
+          : "Frais de livraison à confirmer avant validation"}
+      </p>
     </>
   );
 }
@@ -395,8 +420,10 @@ function App() {
   const items = products
     .filter((p) => cart[p.id])
     .map((p) => ({ p, n: cart[p.id] }));
-  const subtotal = items.reduce((s, { p, n }) => s + p.price * n, 0);
-  const discount = subtotal >= 300 ? Math.round(subtotal * 5) / 100 : 0;
+  const subtotal =
+    items.reduce((s, { p, n }) => s + Math.round(p.price * 100) * n, 0) / 100;
+  const discount =
+    subtotal >= 300 ? Math.round(Math.round(subtotal * 100) / 20) / 100 : 0;
   const total = subtotal - discount;
   function change(p, n) {
     save({ ...cart, [p.id]: n });
@@ -798,6 +825,7 @@ function App() {
         <section id="contact" aria-labelledby="contact-title">
           <div>
             <h2 id="contact-title">Contactez-nous</h2>
+            <StoreInfo />
             <p>Livraison en 24 à 48 h au Maroc · Paiement à la livraison</p>
           </div>
           <ContactLinks />
@@ -817,13 +845,19 @@ function App() {
             <ContactLinks />
           </div>
           <div>
-            <b>Horaires</b>
-            <p>Du lundi au samedi</p>
-            <p>
-              <Clock />
-              <bdi>09:00 – 19:00</bdi>
-            </p>
+            <b>Notre magasin</b>
+            <StoreInfo />
           </div>
+        </div>
+        <div className="wrap policies">
+          {topics.map((topic, i) => (
+            <button
+              key={topic.title}
+              onClick={() => show({ id: "trust-" + i, topic })}
+            >
+              {topic.title}
+            </button>
+          ))}
         </div>
       </footer>
       {toast && !panel && (
@@ -849,7 +883,11 @@ function App() {
           drawer={typeof panel === "string"}
           close={() => show(null)}
         >
-          {panel === "cart" ? (
+          {panel.topic ? (
+            <Trust topic={panel.topic}>
+              <ContactLinks />
+            </Trust>
+          ) : panel === "cart" ? (
             <>
               <h2>Mon panier</h2>
               <Benefits amount={subtotal} money={money} />
@@ -872,14 +910,17 @@ function App() {
                     </div>
                   ))}
                   <Savings {...{ subtotal, discount }} />
-                  <div className="flex justify-between my-6 text-lg font-bold">
-                    Total <span>{money(total)}</span>
+                  <div className="cart-total">
+                    {subtotal >= 800
+                      ? "Total à régler"
+                      : "Total hors livraison"}{" "}
+                    <span>{money(total)}</span>
                   </div>
                   <button
                     className="primary w-full"
                     onClick={() => show("checkout")}
                   >
-                    Passer commande <ArrowRight />
+                    Passer commande <MessageCircle />
                   </button>
                   <button className="mx-auto mt-5" onClick={() => show(null)}>
                     Continuer mes achats
@@ -894,6 +935,7 @@ function App() {
                   </button>
                 </div>
               )}
+              <StoreInfo />
             </>
           ) : panel === "checkout" ? (
             <>

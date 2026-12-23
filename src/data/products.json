@@ -366,10 +366,9 @@
   {
     "id": 1754,
     "name": "Elite Bags EB1 Trousse Isothermique pour Insuline et Matériel Diabétique",
-    "regularPrice": 147,
+    "regularPrice": 129,
     "salePrice": null,
     "categories": [
-      "Matériel orthopédique",
       "Diabétologie > Trousses pour diabétiques"
     ],
     "images": [
@@ -380,10 +379,9 @@
   {
     "id": 1757,
     "name": "Trousse Isotherme pour Diabétiques avec Thermomètre et Poches de Froid",
-    "regularPrice": 300,
+    "regularPrice": 169,
     "salePrice": null,
     "categories": [
-      "Matériel orthopédique",
       "Diabétologie > Trousses pour diabétiques"
     ],
     "images": [

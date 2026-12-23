@@ -27,8 +27,18 @@ export function Atmosphere() {
   const progress = useRef(null);
   useEffect(() => {
     let frame = 0;
+    const wide = matchMedia("(min-width:901px)");
+    let previous = null;
     function paint() {
       frame = 0;
+      const scene = document.querySelector(".hero .scene");
+      if (scene) {
+        const y =
+          wide.matches && !motion.matches ? Math.min(24, scrollY * 0.055) : 0;
+        if (previous !== y || !scene.style.transform)
+          scene.style.transform = "translate3d(0," + y + "px,0)";
+        previous = y;
+      }
       const range = document.documentElement.scrollHeight - innerHeight;
       progress.current.style.transform =
         "scaleX(" +
@@ -40,11 +50,13 @@ export function Atmosphere() {
     };
     const sizes = new ResizeObserver(schedule);
     sizes.observe(document.body);
+    motion.addEventListener("change", schedule);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     paint();
     return () => {
       sizes.disconnect();
+      motion.removeEventListener("change", schedule);
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
@@ -76,14 +88,17 @@ export function useGallery(signature) {
           observer.unobserve(item);
           item.classList.remove("awaiting");
           if (motion.matches) continue;
-          item.style.setProperty("--delay", (index++ % 4) * 55 + "ms");
+          item.style.setProperty(
+            "--delay",
+            (index++ % 4) * (innerWidth < 681 ? 30 : 68) + "ms",
+          );
           item.classList.add("unveil");
         }
       },
       { rootMargin: "0px 0px 32px 0px" },
     );
     const nodes = root.querySelectorAll(
-      ".heading, .categories, article, .care a, .holiday, .features, .filters, #soins h2",
+      ".heading, .categories, article, .care a, .holiday, .features, .filters, #soins h2, #contact",
     );
     for (const item of nodes) {
       if (item.dataset.seen) continue;
@@ -111,7 +126,8 @@ export function useGallery(signature) {
       }
     }
     function move(e) {
-      if (motion.matches || e.pointerType !== "mouse") return;
+      if (motion.matches || innerWidth < 901 || e.pointerType !== "mouse")
+        return;
       const next = e.target.closest("article,.care a");
       if (next !== card) {
         reset();
