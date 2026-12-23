@@ -265,8 +265,7 @@ function Dashboard({ user }) {
     [error, setError] = useState(""),
     [notice, setNotice] = useState("");
   async function load() {
-    const access = await getDocFromServer(doc(db, "admins", user.uid));
-    if (!access.exists() || access.data().active !== true) throw Error("access");
+    if (user.uid !== "lENpCZiRF2MQ2NQob3bC8bsM6pI2") throw Error("access");
     const [data, flag] = await Promise.all([
       readProducts(),
       getDocFromServer(marker),
@@ -292,9 +291,7 @@ function Dashboard({ user }) {
       } else if (e.message === "access" || e.code === "permission-denied") {
         setRows(null);
         setError(
-          "Accès refusé. Vérifiez les règles Firestore et le document admins/" +
-            user.uid +
-            ".",
+          "Accès refusé. Vérifiez le compte administrateur et les règles Firestore.",
         );
       } else
         setError(
