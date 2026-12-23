@@ -16,7 +16,7 @@
     "id": 316,
     "name": "Gilbert Gel Nettoyant Douceur 3 en 1 Bébé Visage Corps et Cheveux 200 ml",
     "regularPrice": 70,
-    "salePrice": 55,
+    "salePrice": null,
     "categories": [
       "Soins de bébé > Toilette Bébé"
     ],
@@ -41,8 +41,8 @@
   {
     "id": 319,
     "name": "Pack Liniderm BIO + Pads – Liniment Oléo-Calcaire 1L + 2 x 180 Cotons Bio",
-    "regularPrice": 320,
-    "salePrice": 250,
+    "regularPrice": 340,
+    "salePrice": 310,
     "categories": [
       "Soins de bébé > Change & Liniment"
     ],
@@ -67,8 +67,8 @@
   {
     "id": 324,
     "name": "Eucerin Anti-Pigment Dual Serum Thiamidol & Acide Hyaluronique 30 ml",
-    "regularPrice": 350,
-    "salePrice": 330,
+    "regularPrice": 449,
+    "salePrice": null,
     "categories": [
       "Soins du visage > Anti-Taches / Anti-Pigment"
     ],
@@ -80,7 +80,7 @@
   {
     "id": 328,
     "name": "Gilbert Eau Nettoyante Douceur 3 en 1 Bébé 400 ml",
-    "regularPrice": 138,
+    "regularPrice": 135,
     "salePrice": null,
     "categories": [
       "Soins de bébé > Toilette Bébé"
@@ -93,7 +93,7 @@
   {
     "id": 373,
     "name": "Eucerin Sun Oil Control Gel-Crème Toucher Sec SPF50+ Visage 50 ml",
-    "regularPrice": 199,
+    "regularPrice": 195,
     "salePrice": null,
     "categories": [
       "Soins du visage > Protection Solaire Visage"
@@ -119,8 +119,8 @@
   {
     "id": 1417,
     "name": "Gilbert Liniderm Liniment Oléo-Calcaire Bio Pompe 1 L",
-    "regularPrice": 190,
-    "salePrice": 170,
+    "regularPrice": 180,
+    "salePrice": null,
     "categories": [
       "Soins de bébé > Change & Liniment"
     ],
@@ -132,8 +132,8 @@
   {
     "id": 1634,
     "name": "La Roche-Posay Cicaplast Baume B5+ Baume Réparateur Apaisant 100 ml",
-    "regularPrice": 296,
-    "salePrice": 178,
+    "regularPrice": 179,
+    "salePrice": null,
     "categories": [
       "Soins du visage > Crèmes Hydratantes"
     ],
@@ -145,8 +145,8 @@
   {
     "id": 1637,
     "name": "The Ordinary Niacinamide 10% + Zinc 1% Sérum Anti-Imperfections 30 ml",
-    "regularPrice": 170,
-    "salePrice": 160,
+    "regularPrice": 140,
+    "salePrice": null,
     "categories": [
       "Soins du visage > Sérums (Vitamine C, Niacinamide, Acide Hyaluronique…)"
     ],
@@ -172,7 +172,7 @@
     "id": 1647,
     "name": "The Ordinary Vitamin C Suspension 23% + HA Spheres 2% Soin Éclat 30 ml",
     "regularPrice": 159,
-    "salePrice": 139,
+    "salePrice": null,
     "categories": [
       "Soins du visage > Anti-Âge & Rétinol"
     ],
@@ -354,7 +354,7 @@
     "id": 1750,
     "name": "Lansinoh Serviettes Maternité Très Absorbantes 2+ Semaines – 12 unités",
     "regularPrice": 70,
-    "salePrice": 60,
+    "salePrice": null,
     "categories": [
       "Soins de bébé > Allaitement & Maternité"
     ],
@@ -392,7 +392,7 @@
   {
     "id": 1761,
     "name": "Klorane Shampoing à la Quinine & Edelweiss BIO Fortifiant Cheveux Fatigués 400 ml",
-    "regularPrice": 121,
+    "regularPrice": 129,
     "salePrice": null,
     "categories": [
       "Soins des cheveux > Shampoings"
@@ -405,7 +405,7 @@
   {
     "id": 1764,
     "name": "Klorane Baume Après-Shampoing à la Quinine & Edelweiss BIO Fortifiant 200 ml",
-    "regularPrice": 127,
+    "regularPrice": 129,
     "salePrice": null,
     "categories": [
       "Soins des cheveux > Shampoings"
@@ -444,7 +444,7 @@
   {
     "id": 1773,
     "name": "Klorane Shampoing Réparateur au Cupuaçu BIO Cheveux Très Secs 400 ml",
-    "regularPrice": 227,
+    "regularPrice": 129,
     "salePrice": null,
     "categories": [
       "Soins des cheveux > Shampoings"
@@ -457,7 +457,7 @@
   {
     "id": 1777,
     "name": "Klorane Après-Shampoing Au Cupuaçu 200ml",
-    "regularPrice": 121,
+    "regularPrice": 125,
     "salePrice": null,
     "categories": [
       "Soins des cheveux > Après-Shampoings"
@@ -523,7 +523,7 @@
   {
     "id": 1817,
     "name": "Eucerin UreaRepair Émollient Hydratant 10% d'Urée",
-    "regularPrice": 205,
+    "regularPrice": 199,
     "salePrice": null,
     "categories": [
       "Soins du visage > Crèmes Hydratantes"
@@ -536,7 +536,7 @@
   {
     "id": 1821,
     "name": "EUCERIN Anti-pigment Soin Contour Des Yeux Illuminateur 15ml",
-    "regularPrice": 394,
+    "regularPrice": 390,
     "salePrice": null,
     "categories": [
       "Soins du visage > Soin Contour des Yeux"
@@ -549,7 +549,7 @@
   {
     "id": 1824,
     "name": "EUCERIN – Anti-pigment Gel Nettoyant – 200ml",
-    "regularPrice": 189,
+    "regularPrice": 185,
     "salePrice": null,
     "categories": [
       "Soins du visage > Anti-Taches / Anti-Pigment",
@@ -602,7 +602,7 @@
   {
     "id": 1855,
     "name": "Klorane Bébé Pommade Change Eryteal 3en1 75g",
-    "regularPrice": 99,
+    "regularPrice": 95,
     "salePrice": null,
     "categories": [
       "Soins de bébé > Change & Liniment"
@@ -615,7 +615,7 @@
   {
     "id": 1860,
     "name": "Klorane Bébé Savon surgras doux au Calendula 250g",
-    "regularPrice": 57,
+    "regularPrice": 55,
     "salePrice": null,
     "categories": [
       "Soins de bébé > Toilette Bébé"
@@ -628,7 +628,7 @@
   {
     "id": 1864,
     "name": "Klorane Petit Brin Eau parfumée 50ml",
-    "regularPrice": 113,
+    "regularPrice": 115,
     "salePrice": null,
     "categories": [
       "Soins de bébé"
@@ -641,7 +641,7 @@
   {
     "id": 1871,
     "name": "EUCERIN Sun Pigment Control Fluid SPF50+ 50ml",
-    "regularPrice": 209,
+    "regularPrice": 199,
     "salePrice": null,
     "categories": [
       "Soins du visage > Anti-Taches / Anti-Pigment"
@@ -654,7 +654,7 @@
   {
     "id": 1878,
     "name": "Eucerin PROTECTION SOLAIRE OIL CONTROL SPF 50+ - 50ml",
-    "regularPrice": 199,
+    "regularPrice": 195,
     "salePrice": null,
     "categories": [
       "Soins du visage"
@@ -667,7 +667,7 @@
   {
     "id": 1881,
     "name": "EUCERIN Sun Protection PHOTOAGING Control Fluide Solaire Anti-âge SPF50 50ml",
-    "regularPrice": 229,
+    "regularPrice": 219,
     "salePrice": null,
     "categories": [
       "Soins du visage > Protection Solaire Visage"
@@ -693,7 +693,7 @@
   {
     "id": 1888,
     "name": "Eucerin Sun Hydro Protect SPF 50+ Fluide Ultra-Léger 50ml",
-    "regularPrice": 184,
+    "regularPrice": 180,
     "salePrice": null,
     "categories": [
       "Soins du visage > Protection Solaire Visage"
@@ -706,7 +706,7 @@
   {
     "id": 1891,
     "name": "Eucerin Sun Protection Spf50+ Sensitive Protect Crème Solaire 50ml",
-    "regularPrice": 199,
+    "regularPrice": 195,
     "salePrice": null,
     "categories": [
       "Soins du visage > Protection Solaire Visage"
@@ -719,7 +719,7 @@
   {
     "id": 1972,
     "name": "Vitis Bain De Bouche Orthodontic",
-    "regularPrice": 59,
+    "regularPrice": 89,
     "salePrice": null,
     "categories": [
       "Hygiène dentaire > Bains de Bouche"
@@ -732,7 +732,7 @@
   {
     "id": 1975,
     "name": "Vitis Bain De Bouche Gingival",
-    "regularPrice": 62,
+    "regularPrice": 72,
     "salePrice": null,
     "categories": [
       "Hygiène dentaire > Bains de Bouche"
@@ -745,7 +745,7 @@
   {
     "id": 1980,
     "name": "KLORANE Bébé Eau Nettoyante Sans Rinçage 500ml",
-    "regularPrice": 154,
+    "regularPrice": 149,
     "salePrice": null,
     "categories": [
       "Soins de bébé > Toilette Bébé"
@@ -758,7 +758,7 @@
   {
     "id": 1983,
     "name": "Klorane Bébé Lait de toilette sans rinçage 500ml",
-    "regularPrice": 161,
+    "regularPrice": 159,
     "salePrice": null,
     "categories": [
       "Soins de bébé > Soins Peau Bébé / Maman"
@@ -771,7 +771,7 @@
   {
     "id": 1986,
     "name": "Klorane Bebe Gel Lavant Doux 500ML",
-    "regularPrice": 120,
+    "regularPrice": 119,
     "salePrice": null,
     "categories": [
       "Soins de bébé > Toilette Bébé"
@@ -863,7 +863,7 @@
   {
     "id": 2600,
     "name": "Avent Sucettes Freeflow 0–6 mois – Lot de 2",
-    "regularPrice": 150,
+    "regularPrice": 130,
     "salePrice": null,
     "categories": [
       "Soins de bébé > Allaitement & Biberonnerie"
@@ -876,7 +876,7 @@
   {
     "id": 2603,
     "name": "Philips Avent Sucettes Ultra Air Happy 0-6 Mois – Lot de 2",
-    "regularPrice": 150,
+    "regularPrice": 130,
     "salePrice": null,
     "categories": [
       "Soins de bébé > Allaitement & Biberonnerie"
@@ -889,7 +889,7 @@
   {
     "id": 2610,
     "name": "Avent Coussinets d’Allaitement Jetables – 60 pièces",
-    "regularPrice": 199,
+    "regularPrice": 179,
     "salePrice": null,
     "categories": [
       "Soins de bébé > Allaitement & Maternité"
@@ -928,7 +928,7 @@
   {
     "id": 2683,
     "name": "Real Star – Real Macadamia Nourishing Shampoo (Macadamia & Collagen) – 350 ml",
-    "regularPrice": 110,
+    "regularPrice": 90,
     "salePrice": null,
     "categories": [
       "Soins des cheveux > Nutrition & Hydratation",
@@ -942,7 +942,7 @@
   {
     "id": 2686,
     "name": "Real Star – Real Macadamia Nourishing Mask (Macadamia & Collagen) – 500 ml",
-    "regularPrice": 110,
+    "regularPrice": 90,
     "salePrice": null,
     "categories": [
       "Soins des cheveux > Nutrition & Hydratation"
@@ -955,7 +955,7 @@
   {
     "id": 2691,
     "name": "L’Oréal Professionnel – Absolut Repair Molecular Shampoo – 300 ml",
-    "regularPrice": 169,
+    "regularPrice": 179,
     "salePrice": null,
     "categories": [
       "Soins des cheveux > Shampoings"
@@ -994,7 +994,7 @@
   {
     "id": 2700,
     "name": "Real Star – Real Macadamia Nourishing Mask (Macadamia & Collagen) – 1000 ml",
-    "regularPrice": 150,
+    "regularPrice": 140,
     "salePrice": null,
     "categories": [
       "Soins des cheveux > Nutrition & Hydratation"
@@ -1007,7 +1007,7 @@
   {
     "id": 2703,
     "name": "Real Star – Real Macadamia Nourishing Shampoo (Macadamia & Collagen) – 1000 ml",
-    "regularPrice": 150,
+    "regularPrice": 140,
     "salePrice": null,
     "categories": [
       "Soins des cheveux > Nutrition & Hydratation",
@@ -1047,7 +1047,7 @@
   {
     "id": 2715,
     "name": "Now Foods Poudre de Peptides de Collagène 227 g",
-    "regularPrice": 350,
+    "regularPrice": 349,
     "salePrice": null,
     "categories": [
       "Compléments alimentaires > Articulations"
@@ -1060,7 +1060,7 @@
   {
     "id": 2717,
     "name": "Now Foods Ultra Omega 3-D Fish Oil 180 softgels",
-    "regularPrice": 338,
+    "regularPrice": 449,
     "salePrice": null,
     "categories": [
       "Compléments alimentaires > Vitalité & Immunité"
@@ -1073,7 +1073,7 @@
   {
     "id": 2721,
     "name": "Now Foods Probiotic-10 25 Billion 50 gélules végétales",
-    "regularPrice": 350,
+    "regularPrice": 319,
     "salePrice": null,
     "categories": [
       "Compléments alimentaires > Nutrition générale"
@@ -1086,7 +1086,7 @@
   {
     "id": 2724,
     "name": "Ocean’s Essentials Premium Omega-3 Huile de Poisson 300 capsules",
-    "regularPrice": 300,
+    "regularPrice": 249,
     "salePrice": null,
     "categories": [
       "Compléments alimentaires > Vitalité & Immunité"
@@ -1203,7 +1203,7 @@
   {
     "id": 2755,
     "name": "Addax Expert Émulsion Réparatrice CICA B5",
-    "regularPrice": 187,
+    "regularPrice": 125,
     "salePrice": null,
     "categories": [
       "Soins du visage > Crèmes Réparatrices"
@@ -1216,7 +1216,7 @@
   {
     "id": 2758,
     "name": "Addax Expert Gel Kératolytique Keracid",
-    "regularPrice": 105,
+    "regularPrice": 199,
     "salePrice": null,
     "categories": [
       "Soins du visage > Soins Peau Irritée"
