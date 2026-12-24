@@ -8,6 +8,7 @@ import "./fetes.css";
 import "./noel.css";
 import { StoreInfo, Trust, topics } from "./Trust";
 import "./refine.css";
+import Detail, { productId, productLink } from "./Detail";
 import { Snow, Corners, Holiday } from "./Noel";
 import { Atelier, Services, Benefits } from "./Atelier";
 import { Eye, Check, MapPin, Footprints, Droplet } from "lucide-react";
@@ -428,7 +429,74 @@ function App({ catalog }) {
     show(null);
     notify({ p, n });
   }
+
+  const [id, setId] = useState(productId);
+  const selected = products.find((p) => String(p.id) === id);
+  const pending = React.useRef(null);
+  function remember() {
+    history.replaceState(
+      { ...history.state, store: { page, cat, sort, max, term, y: scrollY } },
+      "",
+    );
+  }
+  function navigate(next, replace = false) {
+    if (next === id) {
+      search("");
+      show(null);
+      window.scrollTo({ top: 0, behavior: scrollBehavior() });
+      return;
+    }
+    remember();
+    if (replace) history.replaceState({}, "", productLink(next));
+    else history.pushState({ fromShop: true }, "", productLink(next));
+    pending.current = { top: 0, behavior: scrollBehavior() };
+    setId(next);
+    search("");
+    notify(null);
+    toggle(false);
+    show(null);
+  }
+  function back() {
+    if (history.state?.fromShop) history.back();
+    else navigate(null, true);
+  }
+  useEffect(() => {
+    const previous = history.scrollRestoration;
+    history.scrollRestoration = "manual";
+    function restore(e) {
+      const state = e.state?.store;
+      if (state) {
+        setPage(state.page);
+        category(state.cat);
+        order(state.sort);
+        limit(state.max);
+        setTerm(state.term);
+      }
+      search("");
+      toggle(false);
+      show(null);
+      notify(null);
+      pending.current = { top: state?.y || 0, behavior: "instant" };
+      setId(productId());
+    }
+    window.addEventListener("popstate", restore);
+    return () => {
+      window.removeEventListener("popstate", restore);
+      history.scrollRestoration = previous;
+    };
+  }, []);
+  React.useLayoutEffect(() => {
+    if (!pending.current) return;
+    document.querySelector(".detail-copy h1")?.focus({ preventScroll: true });
+    window.scrollTo(pending.current);
+    pending.current = null;
+  }, [id]);
+  useEffect(() => {
+    if (id === null) remember();
+  }, [id, page, cat, sort, max, term]);
   function go(to, query = "") {
+    if (id !== null) navigate(null);
+
     category(typeof to === "number" ? to : "all");
     setPage(typeof to === "number" ? "all" : to);
     search("");
@@ -468,7 +536,7 @@ function App({ catalog }) {
   const galleryKey = [page, cat, term, list.map((p) => p.id).join("-")].join(
     "/",
   );
-  const gallery = useGallery(galleryKey);
+  const gallery = useGallery(JSON.stringify([id, galleryKey]));
   function grid(arr, section = "catalog") {
     return (
       <div
@@ -476,7 +544,12 @@ function App({ catalog }) {
         className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5"
       >
         {arr.map((p) => (
-          <article key={p.id}>
+          <article
+            key={p.id}
+            onClick={(e) => {
+              if (!e.target.closest("button,a")) navigate(String(p.id));
+            }}
+          >
             <button
               className="heart"
               aria-label={"Favoris " + p.name}
@@ -503,7 +576,15 @@ function App({ catalog }) {
             >
               <Eye size={17} /> <span>Aperçu rapide</span>
             </button>
-            <button className="product" onClick={() => open(p)}>
+            <a
+              className="product"
+              href={productLink(p.id)}
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                navigate(String(p.id));
+              }}
+            >
               <img src={p.image} loading="lazy" alt={p.name} />
               <small>
                 {cat !== "all" && p.filterIds.includes(cat)
@@ -511,7 +592,7 @@ function App({ catalog }) {
                   : p.group}
               </small>
               <h3>{p.name}</h3>
-            </button>
+            </a>
             <Price p={p} />
             {p.old && (
               <span className="saving">Économie de {money(p.saving)}</span>
@@ -579,7 +660,10 @@ function App({ catalog }) {
     </div>
   );
   return (
-    <div onErrorCapture={imageFallback}>
+    <div
+      className={selected ? "detail-page" : undefined}
+      onErrorCapture={imageFallback}
+    >
       <Atmosphere />
       <Snow />
       <div className="announcement">
@@ -628,7 +712,12 @@ function App({ catalog }) {
             {q.trim() && (
               <div className="results">
                 {results.slice(0, 5).map((p) => (
-                  <button key={p.id} onClick={() => open(p)} type="button">
+                  <button
+                    key={p.id}
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => navigate(String(p.id))}
+                    type="button"
+                  >
                     <img src={p.image} width="44" />
                     {p.name}
                     <b>{money(p.price)}</b>
@@ -666,7 +755,21 @@ function App({ catalog }) {
         {menu && <MobileNav close={() => toggle(false)}>{links}</MobileNav>}
       </header>
       <main ref={gallery} className="wrap">
-        {page === "home" ? (
+        {selected ? (
+          <Detail
+            key={id}
+            p={selected}
+            {...{ products, back, grid, add, Price, Quantity }}
+            added={toast?.p.id === selected.id}
+          />
+        ) : id !== null ? (
+          <div className="empty">
+            <h2>Produit introuvable</h2>
+            <button className="primary" onClick={back}>
+              Retour à la boutique
+            </button>
+          </div>
+        ) : page === "home" ? (
           <>
             <section className={"hero slide" + slide}>
               <Corners />
@@ -982,6 +1085,12 @@ function App({ catalog }) {
                 <h2>{panel.name}</h2>
                 <Price p={panel} />
                 <p>{panel.desc}</p>
+                <button
+                  className="detail-back"
+                  onClick={() => navigate(String(panel.id))}
+                >
+                  Voir la fiche produit <ArrowRight size={16} />
+                </button>
 
                 <div className="flex flex-wrap gap-3 mt-5">
                   <Quantity n={qty} set={setQty} />
