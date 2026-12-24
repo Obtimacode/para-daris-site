@@ -14,7 +14,7 @@ export function StoreInfo() {
       </address>
       <p>
         <Clock size={17} />
-        DU lundi au samedi de 09:00 à 21:00
+        Du lundi au samedi de 09:00 à 21:00
       </p>
       <a
         className="directions"
