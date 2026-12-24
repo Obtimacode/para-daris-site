@@ -40,7 +40,12 @@ function validUrl(value) {
   if (inlineImage(value)) return true;
   try {
     const url = new URL(value);
-    return url.protocol === "https:" && !url.username && !url.password;
+    return (
+      value.startsWith("https://") &&
+      url.protocol === "https:" &&
+      !url.username &&
+      !url.password
+    );
   } catch {
     return false;
   }
@@ -152,6 +157,10 @@ async function withDeadline(operation, message) {
     clearTimeout(timeout);
   }
 }
+function priceNumber(value) {
+  const text = String(value).trim().replace(",", ".");
+  return /^(?:\d+\.?\d*|\.\d+)$/.test(text) ? Number(text) : NaN;
+}
 function Editor({ product, onCancel, run, busy }) {
   const [working, processing] = useState(false);
   const [saveError, setSaveError] = useState("");
@@ -159,7 +168,35 @@ function Editor({ product, onCancel, run, busy }) {
   const [regular, setRegular] = useState(product.regularPrice ?? "");
   const [sale, setSale] = useState(product.salePrice ?? "");
   const original = product.categories?.[0]?.split(" > ")[0];
-  const invalid = sale !== "" && (+sale <= 0 || +sale >= +regular);
+  const regularPrice = priceNumber(regular);
+  const salePrice = String(sale).trim() === "" ? null : priceNumber(sale);
+  const invalid =
+    salePrice !== null &&
+    (!Number.isFinite(salePrice) ||
+      salePrice <= 0 ||
+      salePrice >= regularPrice);
+  const form = useRef(null);
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    const node = form.current;
+    if (!viewport) return;
+    function resize() {
+      const gap = Math.max(
+        0,
+        window.innerHeight - viewport.height - viewport.offsetTop,
+      );
+      node.style.paddingBottom = gap > 60 ? gap + 24 + "px" : "";
+    }
+    resize();
+    viewport.addEventListener("resize", resize);
+    return () => viewport.removeEventListener("resize", resize);
+  }, []);
+  useEffect(() => {
+    if (saveError)
+      form.current
+        .querySelector(".save-error")
+        ?.scrollIntoView({ block: "nearest" });
+  }, [saveError]);
   const editing = product.id != null;
   const newRef = useRef(null);
   const invalidUrl = !validUrl(url.trim());
@@ -174,9 +211,9 @@ function Editor({ product, onCancel, run, busy }) {
         ? "Saisissez le nom du produit."
         : !categories.includes(data.category)
           ? "Choisissez une catégorie."
-          : !Number.isFinite(+regular) || +regular <= 0
+          : !Number.isFinite(regularPrice) || regularPrice <= 0
             ? "Le prix normal doit être supérieur à zéro."
-            : sale !== "" && (!Number.isFinite(+sale) || invalid)
+            : invalid
               ? "Le prix promo doit être positif et inférieur au prix normal."
               : invalidUrl
                 ? "Choisissez une image ou saisissez un lien HTTPS valide."
@@ -185,51 +222,46 @@ function Editor({ product, onCancel, run, busy }) {
       setSaveError(validation);
       return;
     }
-    const ref = editing
-      ? doc(productCollection, String(product.id))
-      : (newRef.current ??= doc(productCollection));
-    const row = {
-      id: product.id ?? ref.id,
-      name: data.name.trim(),
-      shortDescription: data.desc.trim(),
-      regularPrice: +regular,
-      salePrice: sale === "" ? null : +sale,
-      images: [url.trim(), ...(product.images?.slice(1) || [])],
-      categories:
-        original === data.category ? product.categories : [data.category],
-    };
-    if (!fitsDocument({ ...product, ...row })) {
-      setSaveError(
-        "Fiche trop volumineuse. Réduisez la description ou choisissez une image plus légère.",
-      );
-      return;
-    }
     run(async () => {
       try {
+        const ref = editing
+          ? doc(productCollection, String(product.id))
+          : (newRef.current ??= doc(productCollection));
+        const row = {
+          id: product.id ?? ref.id,
+          name: data.name.trim(),
+          shortDescription: data.desc.trim(),
+          regularPrice,
+          salePrice,
+          images: [url.trim(), ...(product.images?.slice(1) || [])],
+          categories:
+            original === data.category ? product.categories : [data.category],
+        };
+        if (!fitsDocument({ ...product, ...row })) {
+          throw Error(
+            "Fiche trop volumineuse. Réduisez la description ou choisissez une image plus légère.",
+          );
+        }
         await withDeadline(
           editing ? updateDoc(ref, row) : setDoc(ref, row),
           "Confirmation en attente. Vérifiez votre connexion. Firestore peut encore enregistrer le produit.",
         );
       } catch (error) {
-        if (error.code === "permission-denied") {
-          setSaveError(
-            inlineImage(row.images[0])
-              ? "Firestore refuse cette image intégrée ou votre accès. Essayez un lien HTTPS."
-              : "Firestore refuse l’enregistrement. Vérifiez votre accès et les règles applicables.",
-          );
-        } else {
-          setSaveError(
-            error.code
-              ? "Enregistrement impossible. Vérifiez la connexion et réessayez."
-              : error.message,
-          );
-        }
+        const hint =
+          error.code === "permission-denied" && inlineImage(url.trim())
+            ? "Vérifiez les règles Firestore pour les images intégrées ou utilisez un lien HTTPS."
+            : "";
+        setSaveError(
+          [error.code, error.message || String(error), hint]
+            .filter(Boolean)
+            .join(" · "),
+        );
         throw Error("editor-save-failed");
       }
     }, "Produit enregistré.");
   }
   return (
-    <form className="editor" onSubmit={save} noValidate>
+    <form ref={form} className="editor" onSubmit={save} noValidate>
       <h2>{editing ? "Modifier le produit" : "Nouveau produit"}</h2>
       <label>
         Nom du produit
@@ -277,9 +309,8 @@ function Editor({ product, onCancel, run, busy }) {
         <label>
           Prix normal (DH)
           <input
-            type="number"
-            step=".01"
-            min=".01"
+            type="text"
+            inputMode="decimal"
             required
             value={regular}
             onChange={(e) => setRegular(e.target.value)}
@@ -288,9 +319,8 @@ function Editor({ product, onCancel, run, busy }) {
         <label>
           Prix promo (facultatif)
           <input
-            type="number"
-            step=".01"
-            min=".01"
+            type="text"
+            inputMode="decimal"
             value={sale}
             onChange={(e) => setSale(e.target.value)}
           />
@@ -301,7 +331,15 @@ function Editor({ product, onCancel, run, busy }) {
           Le prix promo doit être positif et inférieur au prix normal.
         </p>
       ) : (
-        <Amount regularPrice={regular} salePrice={sale} />
+        Number.isFinite(regularPrice) &&
+        regularPrice > 0 && (
+          <Amount regularPrice={regularPrice} salePrice={salePrice} />
+        )
+      )}
+      {saveError && (
+        <p className="save-error" role="alert">
+          {saveError}
+        </p>
       )}
       <div className="tools">
         <button disabled={busy} className="primary">
@@ -312,11 +350,6 @@ function Editor({ product, onCancel, run, busy }) {
           Annuler
         </button>
       </div>
-      {saveError && (
-        <p className="save-error" role="alert">
-          {saveError}
-        </p>
-      )}
     </form>
   );
 }
@@ -385,7 +418,7 @@ function Dashboard({ user }) {
       </div>
       <div className="admin-title">
         <h1>Catalogue</h1>
-        {rows && (
+        {rows && !editing && (
           <div className="tools">
             <button
               disabled={busy || done}

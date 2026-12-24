@@ -239,8 +239,8 @@
 }
 
 .admin {
-  padding-top: max(clamp(16px, 4vw, 55px), env(safe-area-inset-top, 0px));
-  padding-bottom: max(28px, env(safe-area-inset-bottom, 0px));
+  padding-top: calc(clamp(16px, 4vw, 55px) + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
   overflow-x: clip;
 }
 .admin .editor > *,
@@ -269,6 +269,9 @@
 .admin .photo-picker input[type="file"] {
   position: absolute;
   inset: 0;
+  z-index: 1;
+  pointer-events: auto;
+  padding: 0;
   width: 100%;
   height: 100%;
   margin: 0;
@@ -287,4 +290,23 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
   }
+}
+.admin .editor :is(button, .photo-picker) {
+  min-height: 46px;
+  touch-action: manipulation;
+  scroll-margin-block: 20px;
+}
+.admin .editor :is(label, input, textarea, select) {
+  min-width: 0;
+  max-width: 100%;
+}
+.admin .editor :is(input, textarea, select) {
+  width: 100%;
+  font-size: 16px;
+}
+.admin .photo-picker {
+  overflow: hidden;
+}
+.admin .editor .save-error {
+  scroll-margin-bottom: 76px;
 }

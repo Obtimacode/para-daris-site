@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useId, useState } from "react";
 import { ImagePlus, Trash2 } from "lucide-react";
 
 export function inlineImage(value) {
@@ -41,14 +41,34 @@ async function compress(file) {
       canvas.width = Math.max(1, Math.floor(image.naturalWidth * scale));
       canvas.height = Math.max(1, Math.floor(image.naturalHeight * scale));
       ctx.imageSmoothingQuality = "high";
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
-      let data = canvas.toDataURL("image/webp", 0.75);
-      if (!data.startsWith("data:image/webp;")) {
-        ctx.globalCompositeOperation = "destination-over";
-        ctx.fillStyle = "#fff";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        data = canvas.toDataURL("image/jpeg", 0.75);
-      }
+      const data = await new Promise((resolve, reject) => {
+        const timer = setTimeout(
+          () => reject(Error("Compression trop longue.")),
+          10000,
+        );
+        canvas.toBlob(
+          (blob) => {
+            if (!blob) {
+              clearTimeout(timer);
+              reject(Error("JPEG indisponible."));
+              return;
+            }
+            const reader = new FileReader();
+            reader.onloadend = () => {
+              clearTimeout(timer);
+              reader.result
+                ? resolve(reader.result)
+                : reject(Error("Lecture impossible."));
+            };
+            reader.readAsDataURL(blob);
+          },
+          "image/jpeg",
+          0.72,
+        );
+      });
       if (data.length <= 720 * 1024 && inlineImage(data)) return data;
       scale *= 0.8;
     }
@@ -68,10 +88,11 @@ export default function AdminImage({
   Picture,
 }) {
   const [error, report] = useState("");
+  const id = useId();
   const local = inlineImage(url);
   async function choose(event) {
-    const file = event.currentTarget.files?.[0];
-    event.currentTarget.value = "";
+    const input = event.currentTarget;
+    const file = input.files?.[0];
     if (!file) return;
     processing(true);
     report("");
@@ -80,9 +101,10 @@ export default function AdminImage({
       change(await compress(file));
     } catch {
       report(
-        "Impossible de préparer cette image. Essayez un fichier JPEG, PNG ou WebP.",
+        "Image illisible ou trop grande. Pour un fichier HEIC, exportez-le en JPEG ou PNG et réessayez.",
       );
     } finally {
+      input.value = "";
       processing(false);
     }
   }
@@ -94,10 +116,14 @@ export default function AdminImage({
           {working ? "Compression…" : <Picture url={url.trim()} />}
         </div>
         <div className="photo-options">
-          <label className="primary photo-picker">
+          <label htmlFor={id} className="primary photo-picker">
             <ImagePlus size={18} aria-hidden="true" />
-            {url ? "Changer l’image" : "Choisir une image"}
-            <input type="file" accept="image/*" onChange={choose} />
+            {working
+              ? "Compression…"
+              : url
+                ? "Changer l’image"
+                : "Choisir une image"}
+            <input id={id} type="file" accept="image/*" onChange={choose} />
           </label>
           {url && (
             <button
