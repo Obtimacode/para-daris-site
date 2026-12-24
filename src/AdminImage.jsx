@@ -116,14 +116,38 @@ export default function AdminImage({
           {working ? "Compression…" : <Picture url={url.trim()} />}
         </div>
         <div className="photo-options">
-          <label htmlFor={id} className="primary photo-picker">
+          <label
+            htmlFor={id}
+            className="primary photo-picker"
+            role="button"
+            tabIndex={busy || working ? -1 : 0}
+            aria-disabled={busy || working}
+            onKeyDown={(event) => {
+              if (
+                !busy &&
+                !working &&
+                (event.key === "Enter" || event.key === " ")
+              ) {
+                event.preventDefault();
+                event.currentTarget.click();
+              }
+            }}
+          >
             <ImagePlus size={18} aria-hidden="true" />
-            {working
-              ? "Compression…"
-              : url
-                ? "Changer l’image"
-                : "Choisir une image"}
-            <input id={id} type="file" accept="image/*" onChange={choose} />
+            <span>
+              {working
+                ? "Compression…"
+                : url
+                  ? "Changer l’image"
+                  : "Choisir une image"}
+            </span>
+            <input
+              id={id}
+              type="file"
+              accept="image/*"
+              style={{ display: "none" }}
+              onChange={choose}
+            />
           </label>
           {url && (
             <button

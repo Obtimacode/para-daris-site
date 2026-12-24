@@ -257,28 +257,36 @@
   background: #fbe9ec;
   border-radius: 10px;
 }
-.admin .photo-picker {
+.admin .editor {
+  margin-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+}
+.admin .editor .photo-picker,
+.admin .editor .tools button.primary {
   position: relative;
+  z-index: 20;
+  touch-action: manipulation;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+.admin .editor .photo-picker {
   display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
   justify-content: center;
   align-items: center;
   gap: 8px;
-  min-height: 46px;
   cursor: pointer;
 }
-.admin .photo-picker input[type="file"] {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: auto;
-  padding: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
+.admin .editor .photo-picker :is(svg, span),
+.admin .editor .tools button.primary svg {
+  pointer-events: none;
 }
-.admin .photo-picker:focus-within {
+.admin .editor .tools button.primary svg {
+  touch-action: manipulation;
+  z-index: 20;
+}
+.admin .photo-picker:focus-visible {
   outline: 2px solid #0b4f4a;
   outline-offset: 3px;
 }
@@ -291,7 +299,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
-.admin .editor :is(button, .photo-picker) {
+.admin .editor button {
   min-height: 46px;
   touch-action: manipulation;
   scroll-margin-block: 20px;
@@ -303,9 +311,6 @@
 .admin .editor :is(input, textarea, select) {
   width: 100%;
   font-size: 16px;
-}
-.admin .photo-picker {
-  overflow: hidden;
 }
 .admin .editor .save-error {
   scroll-margin-bottom: 76px;
