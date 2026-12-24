@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import {
   onAuthStateChanged,
   signInWithEmailAndPassword,
@@ -139,24 +139,55 @@ function Login() {
     </form>
   );
 }
+async function withDeadline(operation, message) {
+  let timeout;
+  try {
+    return await Promise.race([
+      operation,
+      new Promise((_, reject) => {
+        timeout = setTimeout(() => reject(new Error(message)), 12000);
+      }),
+    ]);
+  } finally {
+    clearTimeout(timeout);
+  }
+}
 function Editor({ product, onCancel, run, busy }) {
   const [working, processing] = useState(false);
-  const [imageError, setImageError] = useState("");
+  const [saveError, setSaveError] = useState("");
   const [url, setUrl] = useState(product.images?.[0] || "");
   const [regular, setRegular] = useState(product.regularPrice ?? "");
   const [sale, setSale] = useState(product.salePrice ?? "");
   const original = product.categories?.[0]?.split(" > ")[0];
   const invalid = sale !== "" && (+sale <= 0 || +sale >= +regular);
   const editing = product.id != null;
+  const newRef = useRef(null);
   const invalidUrl = !validUrl(url.trim());
   function save(e) {
     e.preventDefault();
-    if (working || busy || invalid || invalidUrl) return;
-    setImageError("");
+    if (busy) return;
+    setSaveError("");
     const data = Object.fromEntries(new FormData(e.currentTarget));
+    const validation = working
+      ? "Patientez pendant la préparation de l’image."
+      : !data.name.trim()
+        ? "Saisissez le nom du produit."
+        : !categories.includes(data.category)
+          ? "Choisissez une catégorie."
+          : !Number.isFinite(+regular) || +regular <= 0
+            ? "Le prix normal doit être supérieur à zéro."
+            : sale !== "" && (!Number.isFinite(+sale) || invalid)
+              ? "Le prix promo doit être positif et inférieur au prix normal."
+              : invalidUrl
+                ? "Choisissez une image ou saisissez un lien HTTPS valide."
+                : "";
+    if (validation) {
+      setSaveError(validation);
+      return;
+    }
     const ref = editing
       ? doc(productCollection, String(product.id))
-      : doc(productCollection);
+      : (newRef.current ??= doc(productCollection));
     const row = {
       id: product.id ?? ref.id,
       name: data.name.trim(),
@@ -168,27 +199,37 @@ function Editor({ product, onCancel, run, busy }) {
         original === data.category ? product.categories : [data.category],
     };
     if (!fitsDocument({ ...product, ...row })) {
-      setImageError(
+      setSaveError(
         "Fiche trop volumineuse. Réduisez la description ou choisissez une image plus légère.",
       );
       return;
     }
     run(async () => {
       try {
-        await (editing ? updateDoc(ref, row) : setDoc(ref, row));
+        await withDeadline(
+          editing ? updateDoc(ref, row) : setDoc(ref, row),
+          "Confirmation en attente. Vérifiez votre connexion. Firestore peut encore enregistrer le produit.",
+        );
       } catch (error) {
-        if (error.code === "permission-denied" && inlineImage(row.images[0])) {
-          setImageError(
-            "Firestore a refusé cet enregistrement. Vérifiez les autorisations pour les images intégrées ou utilisez un lien HTTPS.",
+        if (error.code === "permission-denied") {
+          setSaveError(
+            inlineImage(row.images[0])
+              ? "Firestore refuse cette image intégrée ou votre accès. Essayez un lien HTTPS."
+              : "Firestore refuse l’enregistrement. Vérifiez votre accès et les règles applicables.",
           );
-          throw Error("inline-denied");
+        } else {
+          setSaveError(
+            error.code
+              ? "Enregistrement impossible. Vérifiez la connexion et réessayez."
+              : error.message,
+          );
         }
-        throw error;
+        throw Error("editor-save-failed");
       }
     }, "Produit enregistré.");
   }
   return (
-    <form className="editor" onSubmit={save}>
+    <form className="editor" onSubmit={save} noValidate>
       <h2>{editing ? "Modifier le produit" : "Nouveau produit"}</h2>
       <label>
         Nom du produit
@@ -217,11 +258,10 @@ function Editor({ product, onCancel, run, busy }) {
         busy={busy}
         Picture={Picture}
         change={(v) => {
-          setImageError("");
+          setSaveError("");
           setUrl(v);
         }}
       />
-      {imageError && <p role="alert">{imageError}</p>}
       {url && invalidUrl && (
         <p role="alert">Utilisez une adresse HTTPS valide.</p>
       )}
@@ -264,17 +304,19 @@ function Editor({ product, onCancel, run, busy }) {
         <Amount regularPrice={regular} salePrice={sale} />
       )}
       <div className="tools">
-        <button
-          disabled={working || busy || invalid || invalidUrl}
-          className="primary"
-        >
+        <button disabled={busy} className="primary">
           <Check size={18} />
-          Enregistrer
+          {busy ? "Enregistrement…" : "Enregistrer"}
         </button>
         <button disabled={busy} type="button" onClick={onCancel}>
           Annuler
         </button>
       </div>
+      {saveError && (
+        <p className="save-error" role="alert">
+          {saveError}
+        </p>
+      )}
     </form>
   );
 }
@@ -288,10 +330,10 @@ function Dashboard({ user }) {
     [notice, setNotice] = useState("");
   async function load() {
     if (user.uid !== "lENpCZiRF2MQ2NQob3bC8bsM6pI2") throw Error("access");
-    const [data, flag] = await Promise.all([
-      readProducts(),
-      getDocFromServer(marker),
-    ]);
+    const [data, flag] = await withDeadline(
+      Promise.all([readProducts(), getDocFromServer(marker)]),
+      "Le catalogue ne répond pas. Vérifiez votre connexion et actualisez.",
+    );
     setDone(flag.exists());
     setRows(data);
   }
@@ -307,7 +349,7 @@ function Dashboard({ user }) {
       }
       await load();
     } catch (e) {
-      if (e.message === "inline-denied") return;
+      if (e.message === "editor-save-failed") return;
       if (e.message === "already") {
         setDone(true);
         setError("Import déjà effectué. Actualisez la liste.");

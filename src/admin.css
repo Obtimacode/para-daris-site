@@ -237,3 +237,54 @@
     font-size: 14px;
   }
 }
+
+.admin {
+  padding-top: max(clamp(16px, 4vw, 55px), env(safe-area-inset-top, 0px));
+  padding-bottom: max(28px, env(safe-area-inset-bottom, 0px));
+  overflow-x: clip;
+}
+.admin .editor > *,
+.admin .tools > * {
+  min-width: 0;
+}
+.admin .editor :is(input, select, textarea) {
+  max-width: 100%;
+  scroll-margin-block: 20px;
+}
+.admin .save-error {
+  margin: 0;
+  padding: 12px;
+  background: #fbe9ec;
+  border-radius: 10px;
+}
+.admin .photo-picker {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  cursor: pointer;
+}
+.admin .photo-picker input[type="file"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.admin .photo-picker:focus-within {
+  outline: 2px solid #0b4f4a;
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .admin .editor :is(input, select, textarea) {
+    font-size: 16px;
+  }
+  .admin .editor .tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

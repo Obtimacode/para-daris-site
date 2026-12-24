@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
 import { ImagePlus, Trash2 } from "lucide-react";
 
 export function inlineImage(value) {
@@ -19,9 +19,19 @@ async function compress(file) {
   const image = new Image();
   const canvas = document.createElement("canvas");
   try {
-    image.src = source;
-    await image.decode();
+    await new Promise((resolve, reject) => {
+      const timeout = setTimeout(() => finish(reject), 10000);
+      function finish(callback) {
+        clearTimeout(timeout);
+        image.onload = image.onerror = null;
+        callback();
+      }
+      image.onload = () => finish(resolve);
+      image.onerror = () => finish(reject);
+      image.src = source;
+    });
     const ctx = canvas.getContext("2d");
+    if (!ctx) throw Error("Canvas indisponible.");
     let scale = Math.min(
       1,
       800 / image.naturalWidth,
@@ -57,16 +67,16 @@ export default function AdminImage({
   busy,
   Picture,
 }) {
-  const input = useRef(null);
   const [error, report] = useState("");
   const local = inlineImage(url);
   async function choose(event) {
-    const file = event.target.files?.[0];
-    event.target.value = "";
+    const file = event.currentTarget.files?.[0];
+    event.currentTarget.value = "";
     if (!file) return;
     processing(true);
     report("");
     try {
+      await new Promise((resolve) => setTimeout(resolve, 30));
       change(await compress(file));
     } catch {
       report(
@@ -84,22 +94,11 @@ export default function AdminImage({
           {working ? "Compression…" : <Picture url={url.trim()} />}
         </div>
         <div className="photo-options">
-          <input
-            ref={input}
-            type="file"
-            accept="image/*"
-            hidden
-            aria-label="Fichier image"
-            onChange={choose}
-          />
-          <button
-            className="primary"
-            type="button"
-            onClick={() => input.current.click()}
-          >
-            <ImagePlus size={18} />
+          <label className="primary photo-picker">
+            <ImagePlus size={18} aria-hidden="true" />
             {url ? "Changer l’image" : "Choisir une image"}
-          </button>
+            <input type="file" accept="image/*" onChange={choose} />
+          </label>
           {url && (
             <button
               type="button"
