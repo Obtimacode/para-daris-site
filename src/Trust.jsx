@@ -7,14 +7,14 @@ export function StoreInfo() {
       <address>
         <MapPin size={17} />
         <span>
-          Résidence Daris, Immeuble 4, Magasin N°1, Pôle urbain, Nouaceur 27182{" "}
+          Résidence perle4, Magasin N°2, Pôle urbain, Nouaceur 27182{" "}
           <br />
           Plus Code : 9CRR+66R
         </span>
       </address>
       <p>
         <Clock size={17} />
-        Tous les jours de 09:00 à 21:00
+        DU lundi au samedi de 09:00 à 21:00
       </p>
       <a
         className="directions"
