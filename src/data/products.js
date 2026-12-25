@@ -8,6 +8,7 @@ export const categories = [
   "Matériel orthopédique",
   "Chaussures médicales",
   "Diabétologie",
+  "Soins du corps",
 ];
 function plainText(value) {
   return value

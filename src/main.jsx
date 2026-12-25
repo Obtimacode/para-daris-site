@@ -11,7 +11,7 @@ import "./refine.css";
 import Detail, { productId, productLink } from "./Detail";
 import { Snow, Corners, Holiday } from "./Noel";
 import { Atelier, Services, Benefits } from "./Atelier";
-import { Eye, Check, MapPin, Footprints, Droplet } from "lucide-react";
+import { Eye, Check, MapPin, Footprints, Droplet, Bath } from "lucide-react";
 import { categories, makeCatalog } from "./data/products";
 import { loadShop } from "./catalog";
 import {
@@ -836,7 +836,7 @@ function App({ catalog }) {
                   </span>
                   {!featured[i] ? (
                     <b className="category-symbol" aria-hidden="true">
-                      {i === 7 ? <Droplet /> : <Footprints />}
+                      {name === "Soins du corps" ? <Bath /> : i === 7 ? <Droplet /> : <Footprints />}
                     </b>
                   ) : (
                     <img alt="" src={featured[i].image} />

@@ -573,7 +573,7 @@ footer .contact-links a {
   }
   .categories {
     display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-columns: repeat(9, minmax(0, 1fr));
     gap: 8px;
   }
   .categories button:nth-child(n) {
@@ -592,7 +592,7 @@ footer .contact-links a {
 @media (min-width: 901px) and (max-width: 1150px) {
   header > nav .wrap {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(7, minmax(0, 1fr));
   }
   header > nav button {
     max-width: none;
