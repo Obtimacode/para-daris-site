@@ -8,6 +8,7 @@ import "./fetes.css";
 import "./noel.css";
 import { StoreInfo, Trust, topics } from "./Trust";
 import "./refine.css";
+import { DeliveryRates, deliveryZones } from "./Delivery";
 import Detail, { productId, productLink } from "./Detail";
 import { Snow, Corners, Holiday } from "./Noel";
 import { Atelier, Services, Benefits } from "./Atelier";
@@ -198,9 +199,14 @@ function Price({ p }) {
 }
 function Checkout({ items, total, discount, subtotal, complete }) {
   const [other, set] = useState(false);
+  const [zoneId, setZoneId] = useState("");
+  const zone = deliveryZones.find(({ id }) => id === zoneId);
+  const shipping = zone && (zone.fee === 0 ? "Gratuite" : money(zone.fee));
+  const finalTotal = zone ? total + zone.fee : null;
   function submit(e) {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.currentTarget));
+    if (!zone) return;
     const id =
       "PD-" +
       crypto
@@ -229,12 +235,9 @@ function Checkout({ items, total, discount, subtotal, complete }) {
       discount
         ? "DARIS2026 (−5 %) : −" + money(discount)
         : "DARIS2026 : non applicable (dès 300 DH)",
-      subtotal >= 800
-        ? "Livraison offerte : 0 DH"
-        : "Livraison : frais à confirmer avant validation",
-      (subtotal >= 800 ? "*Total à régler : " : "*Total hors livraison : ") +
-        money(total) +
-        "*",
+      "Zone de livraison : " + zone.name,
+      "Livraison : " + shipping,
+      "*Total à régler : " + money(finalTotal) + "*",
       "Paiement à la livraison",
       "",
       "*Coordonnées de livraison*",
@@ -250,6 +253,24 @@ function Checkout({ items, total, discount, subtotal, complete }) {
   return (
     <form onSubmit={submit} className="grid gap-4">
       <h2>Passer commande</h2>
+      <label>
+        Zone de livraison
+        <select
+          name="zone"
+          required
+          value={zoneId}
+          onChange={(event) => setZoneId(event.target.value)}
+        >
+          <option value="" disabled>
+            Choisissez votre zone
+          </option>
+          {deliveryZones.map(({ id, name, fee }) => (
+            <option key={id} value={id}>
+              {name} — {money(fee)}
+            </option>
+          ))}
+        </select>
+      </label>
       <label>
         Nom et prénom
         <input required name="name" autoComplete="name" pattern=".*\S.*" />
@@ -312,10 +333,14 @@ function Checkout({ items, total, discount, subtotal, complete }) {
           </p>
         ))}
         <Savings {...{ subtotal, discount }} />
-        <b>
-          {subtotal >= 800 ? "Total à régler" : "Total hors livraison"} ·{" "}
-          {money(total)}
-        </b>
+        <div aria-live="polite">
+          <p>Livraison : {shipping ?? "Choisissez votre zone"}</p>
+          <b>
+            {zone
+              ? "Total à régler · " + money(finalTotal)
+              : "Total hors livraison · " + money(total)}
+          </b>
+        </div>
       </div>
       <p>
         Vos coordonnées et votre panier seront transmis à WhatsApp à l’ouverture
@@ -341,11 +366,6 @@ function Savings({ subtotal, discount }) {
           </p>
         </div>
       )}
-      <p className="delivery-line">
-        {subtotal >= 800
-          ? "Livraison offerte · 0 DH"
-          : "Frais de livraison à confirmer avant validation"}
-      </p>
     </>
   );
 }
@@ -672,7 +692,7 @@ function App({ catalog }) {
           Offres de fin d’année · DARIS2026 · −5 % dès 300 DH
           <Sparkles size={15} />
         </button>
-        <span>Livraison en 24 à 48 h au Maroc • Paiement à la livraison</span>
+        <DeliveryRates />
       </div>
       <header>
         <Corners />
@@ -836,7 +856,13 @@ function App({ catalog }) {
                   </span>
                   {!featured[i] ? (
                     <b className="category-symbol" aria-hidden="true">
-                      {name === "Soins du corps" ? <Bath /> : i === 7 ? <Droplet /> : <Footprints />}
+                      {name === "Soins du corps" ? (
+                        <Bath />
+                      ) : i === 7 ? (
+                        <Droplet />
+                      ) : (
+                        <Footprints />
+                      )}
                     </b>
                   ) : (
                     <img alt="" src={featured[i].image} />
@@ -956,6 +982,7 @@ function App({ catalog }) {
           <div>
             <b>Notre magasin</b>
             <StoreInfo />
+            <DeliveryRates />
           </div>
         </div>
         <div className="wrap policies">
@@ -1019,11 +1046,9 @@ function App({ catalog }) {
                     </div>
                   ))}
                   <Savings {...{ subtotal, discount }} />
+                  <DeliveryRates />
                   <div className="cart-total">
-                    {subtotal >= 800
-                      ? "Total à régler"
-                      : "Total hors livraison"}{" "}
-                    <span>{money(total)}</span>
+                    Total hors livraison <span>{money(total)}</span>
                   </div>
                   <button
                     className="primary w-full"

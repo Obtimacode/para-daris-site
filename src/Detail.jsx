@@ -7,6 +7,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 import "./detail.css";
+import { DeliveryRates } from "./Delivery";
 
 export function productId() {
   return new URLSearchParams(location.search).get("product");
@@ -129,6 +130,7 @@ export default function Detail({
             <Truck size={18} />
             Livraison en 24 à 48 h · Paiement à la livraison
           </div>
+          <DeliveryRates />
           <h3>Description</h3>
           <p>
             {p.desc ||

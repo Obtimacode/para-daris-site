@@ -7,8 +7,7 @@ export function StoreInfo() {
       <address>
         <MapPin size={17} />
         <span>
-          Résidence perle4, Magasin N°2, Pôle urbain, Nouaceur 27182{" "}
-          <br />
+          Résidence perle4, Magasin N°2, Pôle urbain, Nouaceur 27182 <br />
           Plus Code : 9CRR+66R
         </span>
       </address>
@@ -29,7 +28,7 @@ export function StoreInfo() {
   );
 }
 const shipping =
-  "Nous livrons à Nouaceur et partout au Maroc. Comptez en général 24 à 48 h après confirmation, selon la destination. La livraison est offerte dès 800 DH de produits avant remise. En dessous, nous vous communiquons les frais et le total à régler avant votre accord.";
+  "Nous livrons à Nouaceur et partout au Maroc. Comptez en général 24 à 48 h après confirmation, selon la destination. La livraison est gratuite à Nouaceur et Deroua, coûte 20 DH à Casablanca et 35 DH ailleurs au Maroc. Les frais et le total à régler s’affichent après le choix de votre zone.";
 const returns =
   "Pour une vente à distance, vous disposez en principe de 7 jours francs à partir de la réception du bien pour vous rétracter sans justification ni pénalité. Ce délai passe à 30 jours si les informations obligatoires ne sont pas confirmées par écrit. Les frais de retour peuvent rester à votre charge.";
 export const topics = [

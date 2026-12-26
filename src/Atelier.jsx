@@ -174,26 +174,18 @@ export function Services({ wa }) {
 export function Benefits({ amount, money }) {
   return (
     <div className="benefits" aria-live="polite">
-      {[300, 800].map((goal, i) => (
-        <div key={goal}>
-          <p>
-            {i ? "Livraison offerte" : "DARIS2026 · −5 %"}{" "}
-            <b>
-              {amount >= goal
-                ? i
-                  ? "Acquise"
-                  : "Appliqué"
-                : "Encore " + money(goal - amount)}
-            </b>
-          </p>
-          <progress
-            value={Math.min(amount, goal)}
-            max={goal}
-            aria-label={i ? "Livraison offerte" : "DARIS2026"}
-          />
-          <small>Dès {goal} DH d’achats</small>
-        </div>
-      ))}
+      <div>
+        <p>
+          DARIS2026 · −5 %{" "}
+          <b>{amount >= 300 ? "Appliqué" : "Encore " + money(300 - amount)}</b>
+        </p>
+        <progress
+          value={Math.min(amount, 300)}
+          max={300}
+          aria-label="DARIS2026"
+        />
+        <small>Dès 300 DH d’achats</small>
+      </div>
     </div>
   );
 }
