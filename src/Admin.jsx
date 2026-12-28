@@ -50,14 +50,30 @@ function validUrl(value) {
     return false;
   }
 }
-function Picture({ url }) {
+function dashboardImage(product) {
+  const url = product.images?.[0]?.trim();
+  if (!url || !validUrl(url)) return "";
+  if (inlineImage(url)) return url;
+
+  const pathname = new URL(url).pathname;
+  const filename = pathname.split("/").pop();
+  const placeholder = /^(?:logo\.svg|(?:placeholder|no[-_]?image|default[-_]?(?:image|product)|woocommerce-placeholder)(?:[-_]\d+x\d+)?\.(?:svg|png|jpe?g|webp|gif))$/i;
+  return placeholder.test(filename) || /\/placeholder\/?$/i.test(pathname)
+    ? ""
+    : url;
+}
+
+function Picture({ url, onUnavailable, loading = "lazy" }) {
   const [failed, fail] = useState("");
   return validUrl(url) && failed !== url ? (
     <img
       alt="Aperçu"
-      loading="lazy"
+      loading={loading}
       src={url}
-      onError={() => fail(url)}
+      onError={() => {
+        fail(url);
+        onUnavailable?.(url);
+      }}
       referrerPolicy="no-referrer"
     />
   ) : (
@@ -361,6 +377,15 @@ function Dashboard({ user }) {
   const [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
     [notice, setNotice] = useState("");
+  const [missingImages, setMissingImages] = useState(() => new Map());
+
+  function markImageMissing(id, url) {
+    setMissingImages((previous) => {
+      if (previous.get(id) === url) return previous;
+      return new Map(previous).set(id, url);
+    });
+  }
+
   async function load() {
     if (user.uid !== "lENpCZiRF2MQ2NQob3bC8bsM6pI2") throw Error("access");
     const [data, flag] = await withDeadline(
@@ -402,11 +427,20 @@ function Dashboard({ user }) {
   useEffect(() => {
     run();
   }, []);
-  const shown = rows?.filter((p) =>
-    clean([p.name, ...p.categories, p.id].join(" ")).includes(
-      clean(query.trim()),
-    ),
-  );
+  const searchTerm = clean(query.trim());
+  const withImages = [];
+  const withoutImages = [];
+  for (const product of rows ?? []) {
+    const searchable = clean(
+      [product.name, ...product.categories, product.id].join(" "),
+    );
+    if (!searchable.includes(searchTerm)) continue;
+
+    const image = dashboardImage(product);
+    const available = image && missingImages.get(product.id) !== image;
+    (available ? withImages : withoutImages).push({ product, image });
+  }
+  const shown = [...withImages, ...withoutImages];
   return (
     <div className="desk">
       <div className="admin-top">
@@ -478,9 +512,13 @@ function Dashboard({ user }) {
               </b>
             </div>
             <ul>
-              {shown.map((p) => (
+              {shown.map(({ product: p, image }) => (
                 <li key={p.id}>
-                  <Picture url={p.images[0]} />
+                  <Picture
+                    url={image}
+                    loading="eager"
+                    onUnavailable={(url) => markImageMissing(p.id, url)}
+                  />
                   <div>
                     <small>{p.categories.join(" · ")}</small>
                     <h3>{p.name}</h3>
