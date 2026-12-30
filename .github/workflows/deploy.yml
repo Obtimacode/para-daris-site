@@ -10,12 +10,12 @@ permissions:
   pages: read
 
 concurrency:
-  group: pages
+  group: pages-macos
   cancel-in-progress: true
 
 jobs:
   build:
-    runs-on: ubuntu-24.04-arm
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v6
         with:
@@ -33,7 +33,7 @@ jobs:
 
   deploy:
     needs: build
-    runs-on: ubuntu-24.04-arm
+    runs-on: macos-latest
     permissions:
       pages: write
       id-token: write
