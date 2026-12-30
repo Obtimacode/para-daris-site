@@ -71,7 +71,7 @@ export function readTypes(snapshot, service) {
     )
   )
     throw Error("Format des prestations invalide.");
-  return types;
+  return types.map(({ name, description }) => ({ name, description }));
 }
 export function ServiceDetails({ service, wa }) {
   const [types, setTypes] = useState(null);
