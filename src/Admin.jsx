@@ -373,7 +373,7 @@ function Editor({ product, onCancel, run, busy }) {
 }
 function Dashboard({ user }) {
   const [manageServices, setManageServices] = useState(false);
-  const [serviceIndex, selectService] = useState(0);
+  const [serviceId, selectService] = useState("laser");
   const [rows, setRows] = useState(null),
     [done, setDone] = useState(false),
     [query, search] = useState(""),
@@ -466,7 +466,8 @@ function Dashboard({ user }) {
           {manageServices && (
             <AdminServices
               withDeadline={withDeadline}
-              serviceIndex={serviceIndex}
+              key={serviceId}
+              serviceId={serviceId}
               selectService={selectService}
             />
           )}

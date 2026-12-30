@@ -3,19 +3,65 @@ import { getDocFromServer, runTransaction } from "firebase/firestore";
 import { db } from "./lib/firebase";
 import { services, serviceRef, readTypes } from "./Services";
 
+function sameTypes(a, b) {
+  return (
+    a === b ||
+    (a &&
+      b &&
+      a.length === b.length &&
+      a.every(
+        (row, i) =>
+          row.name === b[i].name && row.description === b[i].description,
+      ))
+  );
+}
+
+function editable(types) {
+  return types.map((type, position) => ({
+    ...type,
+    position,
+    key: crypto.randomUUID(),
+  }));
+}
+
+function mergeTypes(original, draft, types, current) {
+  if (sameTypes(current, original) || sameTypes(current, types)) return types;
+  const conflict =
+    "Modification simultanée. Vos saisies sont conservées. Vérifiez les changements avant de recharger.";
+  if (
+    current.length !== original.length ||
+    draft.length !== original.length ||
+    draft.some((row, i) => row.position !== i)
+  )
+    throw Error(conflict);
+  return types.map((row, i) => {
+    const merged = { ...current[i] };
+    for (const field of ["name", "description"]) {
+      if (row[field] === original[i][field]) continue;
+      if (
+        current[i][field] !== original[i][field] &&
+        current[i][field] !== row[field]
+      )
+        throw Error(conflict);
+      merged[field] = row[field];
+    }
+    return merged;
+  });
+}
+
 export default function AdminServices({
   withDeadline,
-  serviceIndex,
+  serviceId,
   selectService,
 }) {
-  const service = services[serviceIndex];
+  const service = services.find((item) => item.id === serviceId);
   const [original, setOriginal] = useState(null);
   const [draft, setDraft] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [retry, reload] = useState(0);
-  const dirty = JSON.stringify(original) !== JSON.stringify(draft);
+  const dirty = !sameTypes(original, draft);
   useEffect(() => {
     let active = true;
     setError("");
@@ -30,7 +76,7 @@ export default function AdminServices({
         if (!active) return;
         const types = readTypes(snapshot, service);
         setOriginal(types);
-        setDraft(types);
+        setDraft(editable(types));
       })
       .catch((err) => {
         if (active)
@@ -50,16 +96,19 @@ export default function AdminServices({
     setDraft(next);
   }
   function update(index, key, value) {
-    change(draft.map((t, i) => (i === index ? { ...t, [key]: value } : t)));
+    change((rows) =>
+      rows.map((t, i) => (i === index ? { ...t, [key]: value } : t)),
+    );
   }
   async function save(event) {
     event.preventDefault();
     if (busy) return;
     setError("");
     setNotice("");
+    const fields = new FormData(event.currentTarget);
     const types = draft.map((t) => ({
-      name: t.name.trim(),
-      description: t.description.trim(),
+      name: fields.get("name-" + t.key).trim(),
+      description: fields.get("description-" + t.key).trim(),
     }));
     if (types.some((t) => !t.name || !t.description))
       return setError(
@@ -68,20 +117,13 @@ export default function AdminServices({
     setBusy(true);
     try {
       const ref = serviceRef(service.id);
-      await withDeadline(
+      const committed = await withDeadline(
         runTransaction(db, async (tx) => {
           const snapshot = await tx.get(ref);
           const current = readTypes(snapshot, service);
-          if (
-            JSON.stringify(current) === JSON.stringify(types) &&
-            snapshot.exists()
-          )
-            return;
-          if (JSON.stringify(current) !== JSON.stringify(original))
-            throw Error(
-              "Cette rubrique a changé. Copiez vos modifications puis rechargez les prestations.",
-            );
-          tx.set(ref, { types });
+          const merged = mergeTypes(original, draft, types, current);
+          tx.set(ref, { types: merged });
+          return merged;
         }),
         "Enregistrement non confirmé. Vérifiez votre connexion puis rechargez les prestations.",
       );
@@ -92,11 +134,11 @@ export default function AdminServices({
       if (!confirmed.exists() || confirmed.metadata.hasPendingWrites)
         throw Error("Enregistrement non confirmé par Firestore.");
       const saved = readTypes(confirmed, service);
-      if (JSON.stringify(saved) !== JSON.stringify(types))
+      if (!sameTypes(saved, committed))
         throw Error(
           "Les données du serveur ont changé. Rechargez les prestations.",
         );
-      setDraft(saved);
+      setDraft(editable(saved));
       setOriginal(saved);
       setNotice("Prestations enregistrées · " + service.name);
     } catch (err) {
@@ -111,14 +153,23 @@ export default function AdminServices({
   useEffect(() => {
     const summary = editor.current.closest("details")?.querySelector("summary");
     function beforeClose(event) {
-      if (busy || (dirty && !confirm("Abandonner les modifications en cours ?")))
+      if (
+        busy ||
+        (dirty && !confirm("Abandonner les modifications en cours ?"))
+      )
         event.preventDefault();
     }
     summary?.addEventListener("click", beforeClose);
     return () => summary?.removeEventListener("click", beforeClose);
   }, [busy, dirty]);
   return (
-    <form ref={editor} className="editor service-editor" onSubmit={save}>
+    <form
+      ref={editor}
+      className="editor service-editor"
+      onSubmit={save}
+      noValidate
+      autoComplete="off"
+    >
       <h2>{service.name}</h2>
       <label>
         Service
@@ -126,7 +177,7 @@ export default function AdminServices({
           disabled={busy}
           value={service.id}
           onChange={(e) => {
-            if (discard()) selectService(e.target.selectedIndex);
+            if (discard()) selectService(e.target.value);
           }}
         >
           {services.map((s) => (
@@ -137,11 +188,12 @@ export default function AdminServices({
         </select>
       </label>
       {draft?.map((t, i) => (
-        <fieldset key={i} disabled={busy}>
+        <fieldset key={t.key} disabled={busy}>
           <label>
             Nom de la prestation
             <input
               required
+              name={"name-" + t.key}
               value={t.name}
               onChange={(e) => update(i, "name", e.target.value)}
             />
@@ -151,6 +203,7 @@ export default function AdminServices({
             <textarea
               required
               rows={5}
+              name={"description-" + t.key}
               value={t.description}
               onChange={(e) => update(i, "description", e.target.value)}
             />
@@ -173,7 +226,17 @@ export default function AdminServices({
         <button
           type="button"
           disabled={busy}
-          onClick={() => change([...draft, { name: "", description: "" }])}
+          onClick={() =>
+            change([
+              ...draft,
+              {
+                key: crypto.randomUUID(),
+                position: null,
+                name: "",
+                description: "",
+              },
+            ])
+          }
         >
           Ajouter une prestation
         </button>
