@@ -1,3 +1,4 @@
+import { services } from "./Services";
 import React from "react";
 import {
   ArrowUpRight,
@@ -114,7 +115,7 @@ export function Atelier({ image }) {
     </div>
   );
 }
-export function Services({ wa }) {
+export function Services({ open }) {
   return (
     <section id="soins">
       <div className="kicker">
@@ -122,29 +123,19 @@ export function Services({ wa }) {
       </div>
       <h2>Nos soins en institut</h2>
       <div className="care">
-        {[
-          ["laser", "Épilation définitive au laser"],
-          ["hijama", "Hijama thérapeutique"],
-          ["microneedling", "Soins visage & Microneedling"],
-          ["pedicure-medicale", "PÉDICURE MÉDICALE"],
-        ].map(([file, name], i) => {
+        {services.map((service, i) => {
+          const { id: file, name } = service;
           const Icon = [Sparkles, Droplet, Waves, Footprints][i];
           return (
             <a
               key={name}
               className={i === 3 ? "pedicure" : undefined}
-              target="_blank"
-              rel="noreferrer"
-              href={
-                wa +
-                "?text=" +
-                encodeURIComponent(
-                  "Bonjour Parapharmacie Daris, je souhaite réserver un rendez-vous pour le soin : " +
-                    name +
-                    (i === 3 ? " (soin médical des pieds et des ongles)" : "") +
-                    " à Nouaceur. Quelles sont vos disponibilités ?",
-                )
-              }
+              href="#soins"
+              aria-haspopup="dialog"
+              onClick={(event) => {
+                event.preventDefault();
+                open(service);
+              }}
             >
               <img
                 src={
@@ -162,7 +153,7 @@ export function Services({ wa }) {
               <h3>{name}</h3>
               {i === 3 && <p>Soin médical des pieds et des ongles</p>}
               <span>
-                Réserver sur WhatsApp <ArrowUpRight size={16} />
+                Voir les prestations <ArrowUpRight size={16} />
               </span>
             </a>
           );

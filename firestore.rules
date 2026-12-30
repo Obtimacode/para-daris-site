@@ -16,12 +16,22 @@ service cloud.firestore {
        && request.resource.data.categories is list
        && request.resource.data.categories.size() > 0
        && request.resource.data.images is list
-       && request.resource.data.images[0].matches('https://.+')
+       && request.resource.data.images.size() > 0
+       && request.resource.data.images[0] is string
+       && (request.resource.data.images[0].matches('https://.+')
+         || request.resource.data.images[0].matches('data:image/jpeg;base64,[A-Za-z0-9+/]+={0,2}'))
        && (request.resource.data.get('salePrice',null) == null
          || (request.resource.data.salePrice is number
            && request.resource.data.salePrice > 0
            && request.resource.data.salePrice < request.resource.data.regularPrice));
      allow delete: if manager();
+   }
+   match /services/{serviceId} {
+     allow get: if serviceId in ['laser', 'hijama', 'microneedling', 'pedicure-medicale'];
+     allow create, update: if manager()
+       && serviceId in ['laser', 'hijama', 'microneedling', 'pedicure-medicale']
+       && request.resource.data.keys().hasOnly(['types'])
+       && request.resource.data.types is list;
    }
    match /catalogMeta/productsImport {
      allow get, create: if manager();

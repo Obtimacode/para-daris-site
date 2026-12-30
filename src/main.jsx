@@ -1,3 +1,4 @@
+import { ServiceDetails } from "./Services";
 import React, { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import "@fontsource-variable/plus-jakarta-sans";
@@ -844,7 +845,9 @@ function App({ catalog }) {
                 </button>
               </div>
             </section>
-            <Services wa={wa} />
+            <Services
+              open={(service) => show({ id: "service-" + service.id, service })}
+            />
             <Holiday open={() => go("sale")} />
             {heading("Nos catégories", "all")}
             <div className="categories">
@@ -1019,7 +1022,9 @@ function App({ catalog }) {
           drawer={typeof panel === "string"}
           close={() => show(null)}
         >
-          {panel.topic ? (
+          {panel.service ? (
+            <ServiceDetails service={panel.service} wa={wa} />
+          ) : panel.topic ? (
             <Trust topic={panel.topic}>
               <ContactLinks />
             </Trust>

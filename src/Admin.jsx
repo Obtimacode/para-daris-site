@@ -1,3 +1,4 @@
+import AdminServices from "./AdminServices";
 import React, { useState, useEffect, useRef } from "react";
 import {
   onAuthStateChanged,
@@ -57,7 +58,8 @@ function dashboardImage(product) {
 
   const pathname = new URL(url).pathname;
   const filename = pathname.split("/").pop();
-  const placeholder = /^(?:logo\.svg|(?:placeholder|no[-_]?image|default[-_]?(?:image|product)|woocommerce-placeholder)(?:[-_]\d+x\d+)?\.(?:svg|png|jpe?g|webp|gif))$/i;
+  const placeholder =
+    /^(?:logo\.svg|(?:placeholder|no[-_]?image|default[-_]?(?:image|product)|woocommerce-placeholder)(?:[-_]\d+x\d+)?\.(?:svg|png|jpe?g|webp|gif))$/i;
   return placeholder.test(filename) || /\/placeholder\/?$/i.test(pathname)
     ? ""
     : url;
@@ -370,6 +372,7 @@ function Editor({ product, onCancel, run, busy }) {
   );
 }
 function Dashboard({ user }) {
+  const [manageServices, setManageServices] = useState(false);
   const [rows, setRows] = useState(null),
     [done, setDone] = useState(false),
     [query, search] = useState(""),
@@ -450,6 +453,18 @@ function Dashboard({ user }) {
           Déconnexion
         </button>
       </div>
+      {rows && (
+        <details
+          className="care-manager"
+          hidden={!!editing}
+          onToggle={(event) => {
+            if (event.currentTarget.open) setManageServices(true);
+          }}
+        >
+          <summary>Gérer les soins en institut</summary>
+          {manageServices && <AdminServices withDeadline={withDeadline} />}
+        </details>
+      )}
       <div className="admin-title">
         <h1>Catalogue</h1>
         {rows && !editing && (
