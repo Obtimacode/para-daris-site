@@ -76,17 +76,25 @@ export function readTypes(snapshot, service) {
 export function ServiceDetails({ service, wa }) {
   const [types, setTypes] = useState(null);
   const [index, select] = useState(0);
+  const [failed, setFailed] = useState(false);
+  const [retry, reload] = useState(0);
   useEffect(() => {
-    const fallback = () => setTypes(service.types);
-    const timer = setTimeout(fallback, 6000);
+    const fallback = () => setFailed(true);
+    setFailed(false);
+    setTypes(null);
+    const timer = setTimeout(fallback, 12000);
     const stop = onSnapshot(
       serviceRef(service.id),
+      { includeMetadataChanges: true },
       (snapshot) => {
-        if (snapshot.metadata.fromCache && !snapshot.exists()) return;
+        if (snapshot.metadata.fromCache || snapshot.metadata.hasPendingWrites)
+          return;
         clearTimeout(timer);
         try {
-          setTypes(readTypes(snapshot, service));
-          select(0);
+          const fresh = readTypes(snapshot, service);
+          setTypes(fresh);
+          setFailed(false);
+          select((previous) => (previous < fresh.length ? previous : 0));
         } catch {
           fallback();
         }
@@ -100,7 +108,7 @@ export function ServiceDetails({ service, wa }) {
       clearTimeout(timer);
       stop();
     };
-  }, [service]);
+  }, [service, retry]);
   const type = types?.[index];
   const message = [
     "Bonjour Parapharmacie Daris, je souhaite réserver un rendez-vous à Nouaceur.",
@@ -113,7 +121,17 @@ export function ServiceDetails({ service, wa }) {
   return (
     <div className="care-details">
       <h2>{service.name}</h2>
-      {types === null ? (
+      {failed ? (
+        <div role="alert">
+          <p>Impossible de charger les prestations à jour.</p>
+          <button
+            className="primary"
+            onClick={() => reload((value) => value + 1)}
+          >
+            Réessayer
+          </button>
+        </div>
+      ) : types === null ? (
         <p role="status">Chargement…</p>
       ) : (
         <>

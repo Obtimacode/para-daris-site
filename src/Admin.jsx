@@ -373,6 +373,7 @@ function Editor({ product, onCancel, run, busy }) {
 }
 function Dashboard({ user }) {
   const [manageServices, setManageServices] = useState(false);
+  const [serviceIndex, selectService] = useState(0);
   const [rows, setRows] = useState(null),
     [done, setDone] = useState(false),
     [query, search] = useState(""),
@@ -458,11 +459,17 @@ function Dashboard({ user }) {
           className="care-manager"
           hidden={!!editing}
           onToggle={(event) => {
-            if (event.currentTarget.open) setManageServices(true);
+            setManageServices(event.currentTarget.open);
           }}
         >
           <summary>Gérer les soins en institut</summary>
-          {manageServices && <AdminServices withDeadline={withDeadline} />}
+          {manageServices && (
+            <AdminServices
+              withDeadline={withDeadline}
+              serviceIndex={serviceIndex}
+              selectService={selectService}
+            />
+          )}
         </details>
       )}
       <div className="admin-title">

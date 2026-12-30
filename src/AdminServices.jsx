@@ -3,8 +3,12 @@ import { getDocFromServer, runTransaction } from "firebase/firestore";
 import { db } from "./lib/firebase";
 import { services, serviceRef, readTypes } from "./Services";
 
-export default function AdminServices({ withDeadline }) {
-  const [service, setService] = useState(services[0]);
+export default function AdminServices({
+  withDeadline,
+  serviceIndex,
+  selectService,
+}) {
+  const service = services[serviceIndex];
   const [original, setOriginal] = useState(null);
   const [draft, setDraft] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -66,7 +70,13 @@ export default function AdminServices({ withDeadline }) {
       const ref = serviceRef(service.id);
       await withDeadline(
         runTransaction(db, async (tx) => {
-          const current = readTypes(await tx.get(ref), service);
+          const snapshot = await tx.get(ref);
+          const current = readTypes(snapshot, service);
+          if (
+            JSON.stringify(current) === JSON.stringify(types) &&
+            snapshot.exists()
+          )
+            return;
           if (JSON.stringify(current) !== JSON.stringify(original))
             throw Error(
               "Cette rubrique a changé. Copiez vos modifications puis rechargez les prestations.",
@@ -75,9 +85,20 @@ export default function AdminServices({ withDeadline }) {
         }),
         "Enregistrement non confirmé. Vérifiez votre connexion puis rechargez les prestations.",
       );
-      setDraft(types);
-      setOriginal(types);
-      setNotice("Prestations enregistrées.");
+      const confirmed = await withDeadline(
+        getDocFromServer(ref),
+        "Le serveur ne confirme pas encore la sauvegarde. Rechargez les prestations.",
+      );
+      if (!confirmed.exists() || confirmed.metadata.hasPendingWrites)
+        throw Error("Enregistrement non confirmé par Firestore.");
+      const saved = readTypes(confirmed, service);
+      if (JSON.stringify(saved) !== JSON.stringify(types))
+        throw Error(
+          "Les données du serveur ont changé. Rechargez les prestations.",
+        );
+      setDraft(saved);
+      setOriginal(saved);
+      setNotice("Prestations enregistrées · " + service.name);
     } catch (err) {
       setError([err.code, err.message].filter(Boolean).join(" · "));
     } finally {
@@ -86,17 +107,26 @@ export default function AdminServices({ withDeadline }) {
   }
   const discard = () =>
     !dirty || confirm("Abandonner les modifications en cours ?");
+  const editor = React.useRef(null);
+  useEffect(() => {
+    const summary = editor.current.closest("details")?.querySelector("summary");
+    function beforeClose(event) {
+      if (busy || (dirty && !confirm("Abandonner les modifications en cours ?")))
+        event.preventDefault();
+    }
+    summary?.addEventListener("click", beforeClose);
+    return () => summary?.removeEventListener("click", beforeClose);
+  }, [busy, dirty]);
   return (
-    <form className="editor service-editor" onSubmit={save}>
-      <h2>Nos soins en institut</h2>
+    <form ref={editor} className="editor service-editor" onSubmit={save}>
+      <h2>{service.name}</h2>
       <label>
         Service
         <select
           disabled={busy}
           value={service.id}
           onChange={(e) => {
-            if (discard())
-              setService(services.find((s) => s.id === e.target.value));
+            if (discard()) selectService(e.target.selectedIndex);
           }}
         >
           {services.map((s) => (
