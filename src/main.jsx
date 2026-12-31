@@ -673,7 +673,10 @@ function App({ catalog }) {
         return (
           <button
             key={t}
-            className={(cat === "all" ? page : cat) === to ? "active" : ""}
+            className={[
+              (cat === "all" ? page : cat) === to && "active",
+              to === "sale" && "nav-promo",
+            ].filter(Boolean).join(" ")}
             onClick={() => go(to)}
           >
             {i === 1 && <LayoutGrid size={17} />}

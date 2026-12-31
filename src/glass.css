@@ -454,7 +454,7 @@ nav button {
 nav button:nth-child(8) {
   color: inherit;
 }
-nav button:nth-last-child(3) {
+nav button.nav-promo {
   color: #8d6c34;
 }
 @media (min-width: 901px) and (max-width: 1150px) {
