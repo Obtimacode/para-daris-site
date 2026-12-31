@@ -13,7 +13,7 @@ import { DeliveryRates, deliveryZones } from "./Delivery";
 import Detail, { productId, productLink } from "./Detail";
 import { Snow, Corners, Holiday } from "./Noel";
 import { Atelier, Services, Benefits } from "./Atelier";
-import { Eye, Check, MapPin, Footprints, Droplet, Bath } from "lucide-react";
+import { Eye, Check, MapPin } from "lucide-react";
 import { categories, makeCatalog } from "./data/products";
 import { loadShop } from "./catalog";
 import {
@@ -43,6 +43,22 @@ import {
 const money = (n) =>
   n.toLocaleString("fr-MA", { maximumFractionDigits: 2 }) + " DH";
 const wa = "https://wa.me/212633137906";
+function CategoryImage({ images }) {
+  const [index, setIndex] = useState(0);
+  const image = images[index];
+  return image ? (
+    <img
+      alt=""
+      src={image}
+      loading="lazy"
+      decoding="async"
+      onError={() => setIndex((previous) => previous + 1)}
+    />
+  ) : (
+    <div className="category-image-space" aria-hidden="true" />
+  );
+}
+
 function ContactLinks() {
   return (
     <div className="contact-links">
@@ -75,7 +91,7 @@ const buildSlides = (solar) => [
     "sous le soleil",
     "Choisissez la protection solaire qui convient à votre peau.",
     "Voir les solaires",
-    solar >= 0 ? solar : 1,
+    solar >= 0 ? solar : categories.indexOf("Soins du visage"),
   ],
   [
     "Vos essentiels",
@@ -413,7 +429,7 @@ function MobileNav({ close, children }) {
   );
 }
 function App({ catalog }) {
-  const { products, filters, maxPrice, promotions, solar, featured } = catalog;
+  const { products, filters, maxPrice, promotions, solar, featured, categoryImages } = catalog;
   const slides = buildSlides(solar);
   const [toast, notify] = useState(null);
   useEffect(() => {
@@ -799,7 +815,7 @@ function App({ catalog }) {
                   [
                     featured[0] ?? products[0],
                     products.find((p) => p.filterIds.includes(solar)) ??
-                      featured[1] ??
+                      featured[categories.indexOf("Soins du visage")] ??
                       products[0],
                     promotions[0] ?? products[0],
                   ][slide]?.image
@@ -857,19 +873,7 @@ function App({ catalog }) {
                     {name}
                     <ArrowRight size={19} />
                   </span>
-                  {!featured[i] ? (
-                    <b className="category-symbol" aria-hidden="true">
-                      {name === "Soins du corps" ? (
-                        <Bath />
-                      ) : i === 7 ? (
-                        <Droplet />
-                      ) : (
-                        <Footprints />
-                      )}
-                    </b>
-                  ) : (
-                    <img alt="" src={featured[i].image} />
-                  )}
+                  <CategoryImage images={categoryImages[i]} />
                 </button>
               ))}
             </div>

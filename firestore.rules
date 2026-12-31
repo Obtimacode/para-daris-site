@@ -27,9 +27,9 @@ service cloud.firestore {
      allow delete: if manager();
    }
    match /services/{serviceId} {
-     allow get: if serviceId in ['laser', 'hijama', 'microneedling', 'pedicure-medicale'];
+     allow get: if serviceId in ['laser', 'hijama', 'acupuncture', 'microneedling', 'pedicure-medicale', 'piercing'];
      allow create, update: if manager()
-       && serviceId in ['laser', 'hijama', 'microneedling', 'pedicure-medicale']
+       && serviceId in ['laser', 'hijama', 'acupuncture', 'microneedling', 'pedicure-medicale', 'piercing']
        && request.resource.data.keys().hasOnly(['types'])
        && request.resource.data.types is list;
    }

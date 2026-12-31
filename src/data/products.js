@@ -1,6 +1,7 @@
 const parent = (path) => path.split(" > ")[0];
 export const categories = [
   "Soins de bébé",
+  "Soin des ongles",
   "Soins du visage",
   "Soins des cheveux",
   "Hygiène dentaire",
@@ -9,6 +10,7 @@ export const categories = [
   "Chaussures médicales",
   "Diabétologie",
   "Soins du corps",
+  "Le maquillage",
 ];
 function plainText(value) {
   return value
@@ -62,5 +64,15 @@ export function makeCatalog(records) {
     products.find((p) => p.filterIds.includes(i)),
   );
 
-  return { products, filters, maxPrice, promotions, solar, featured };
+  const categoryImages = categories.map((_, index) => {
+    const images = products
+      .filter((product) => product.filterIds.includes(index))
+      .map((product) => product.images[0]?.trim())
+      .filter((image) => /^(?:data:image\/(?:jpeg|webp);base64,|https:\/\/)/.test(image ?? ""));
+    const embedded = images.filter((image) => image.startsWith("data:"));
+    const linked = images.filter((image) => image.startsWith("https:"));
+    return [...new Set([...embedded, ...linked])];
+  });
+
+  return { products, filters, maxPrice, promotions, solar, featured, categoryImages };
 }

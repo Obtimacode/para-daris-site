@@ -8,7 +8,18 @@ import {
   Droplet,
   Waves,
   Footprints,
+  Activity,
+  Gem,
 } from "lucide-react";
+
+const serviceIcons = {
+  laser: Sparkles,
+  hijama: Droplet,
+  acupuncture: Activity,
+  microneedling: Waves,
+  "pedicure-medicale": Footprints,
+  piercing: Gem,
+};
 
 const colors = {
   stone: ["#b5a185", "#ece3ce", "#f7efdf", "#cec1a5"],
@@ -125,11 +136,12 @@ export function Services({ open }) {
       <div className="care">
         {services.map((service, i) => {
           const { id: file, name } = service;
-          const Icon = [Sparkles, Droplet, Waves, Footprints][i];
+          const Icon = serviceIcons[file];
+          const isPedicure = file === "pedicure-medicale";
           return (
             <a
-              key={name}
-              className={i === 3 ? "pedicure" : undefined}
+              key={file}
+              className={isPedicure ? "pedicure" : undefined}
               href="#soins"
               aria-haspopup="dialog"
               onClick={(event) => {
@@ -151,7 +163,7 @@ export function Services({ open }) {
                 <Icon size={16} strokeWidth={1.4} /> 0{i + 1}
               </div>
               <h3>{name}</h3>
-              {i === 3 && <p>Soin médical des pieds et des ongles</p>}
+              {isPedicure && <p>Soin médical des pieds et des ongles</p>}
               <span>
                 Voir les prestations <ArrowUpRight size={16} />
               </span>

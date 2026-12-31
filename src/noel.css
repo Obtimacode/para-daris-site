@@ -95,7 +95,7 @@ header .daris-mark {
 }
 #soins .care {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(12px, 1.3vw, 20px);
 }
 #soins .care a {
@@ -523,28 +523,11 @@ footer .contact-links a {
   }
 }
 
-.categories .category-symbol {
+.categories .category-image-space {
   width: clamp(90px, 9vw, 125px);
   aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: #ffffffa8;
-  border: var(--rim);
-  color: var(--green);
-  box-shadow: var(--depth);
-  transition: transform 0.3s;
 }
-.categories .category-symbol svg {
-  display: block;
-  margin: 0;
-  width: 46%;
-  height: 46%;
-  stroke-width: 1.35;
-}
-.categories button:hover .category-symbol {
-  transform: scale(0.95);
-}
+
 #soins .pedicure h3 {
   font-size: clamp(23px, 2vw, 31px);
   letter-spacing: 0.01em;
@@ -568,12 +551,12 @@ footer .contact-links a {
     font-size: clamp(11px, 0.9vw, 13px);
     text-wrap: balance;
   }
-  header > nav button:nth-last-child(2) {
+  header > nav button:nth-last-child(3) {
     color: #8d6c34;
   }
   .categories {
     display: grid;
-    grid-template-columns: repeat(9, minmax(0, 1fr));
+    grid-template-columns: repeat(11, minmax(0, 1fr));
     gap: 8px;
   }
   .categories button:nth-child(n) {
@@ -581,7 +564,7 @@ footer .contact-links a {
     padding-inline: 0;
   }
   .categories button:nth-child(n) img,
-  .categories .category-symbol {
+  .categories .category-image-space {
     width: min(100%, 118px);
   }
   .categories button:nth-child(n) span {
@@ -590,6 +573,9 @@ footer .contact-links a {
   }
 }
 @media (min-width: 901px) and (max-width: 1150px) {
+  .categories {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
   header > nav .wrap {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));

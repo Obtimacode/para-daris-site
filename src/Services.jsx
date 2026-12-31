@@ -33,6 +33,17 @@ export const services = [
     ],
   },
   {
+    id: "acupuncture",
+    name: "Acupuncture",
+    types: [
+      {
+        name: "Séance d’acupuncture",
+        description:
+          "Prenez rendez-vous pour une séance d’acupuncture à Nouaceur. L’équipe vous renseignera sur le déroulement, la durée et les créneaux disponibles.",
+      },
+    ],
+  },
+  {
     id: "microneedling",
     name: "Soins visage & Microneedling",
     types: [
@@ -56,6 +67,17 @@ export const services = [
         name: "Pédicure médicale",
         description:
           "Soin des pieds et des ongles à l’institut de Nouaceur. Précisez vos besoins lors de la réservation pour que l’équipe puisse prévoir le temps nécessaire.",
+      },
+    ],
+  },
+  {
+    id: "piercing",
+    name: "Piercing",
+    types: [
+      {
+        name: "Piercing d’oreille",
+        description:
+          "Prenez rendez-vous pour un piercing d’oreille à Nouaceur. L’équipe vous renseignera sur les emplacements proposés, les bijoux et les soins après le rendez-vous.",
       },
     ],
   },
