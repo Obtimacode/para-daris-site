@@ -12,6 +12,34 @@ export function fitsDocument(product) {
   return new TextEncoder().encode(JSON.stringify(product)).length <= 930 * 1024;
 }
 
+export async function prepareImage(value) {
+  if (inlineImage(value) && value.startsWith("data:image/jpeg;")) return value;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
+  let blob;
+  try {
+    const response = await fetch(value, {
+      signal: controller.signal,
+      referrerPolicy: "no-referrer",
+      credentials: "omit",
+    });
+    if (
+      !response.ok ||
+      !response.headers.get("content-type")?.startsWith("image/")
+    ) {
+      throw Error("Invalid image");
+    }
+    blob = await response.blob();
+  } catch {
+    throw Error(
+      "Impossible d’importer cette image. Choisissez le fichier sur votre appareil ou un lien direct accessible.",
+    );
+  } finally {
+    clearTimeout(timer);
+  }
+  return compress(blob);
+}
+
 async function compress(file) {
   if (file.type && !file.type.startsWith("image/"))
     throw Error("Sélectionnez un fichier image.");
@@ -20,14 +48,15 @@ async function compress(file) {
   const canvas = document.createElement("canvas");
   try {
     await new Promise((resolve, reject) => {
-      const timeout = setTimeout(() => finish(reject), 10000);
-      function finish(callback) {
+      const timeout = setTimeout(() => finish(false), 10000);
+      function finish(ok) {
         clearTimeout(timeout);
         image.onload = image.onerror = null;
-        callback();
+        if (ok) resolve();
+        else reject(Error("Image illisible. Essayez un fichier JPEG ou PNG."));
       }
-      image.onload = () => finish(resolve);
-      image.onerror = () => finish(reject);
+      image.onload = () => finish(true);
+      image.onerror = () => finish(false);
       image.src = source;
     });
     const ctx = canvas.getContext("2d");
@@ -86,6 +115,7 @@ export default function AdminImage({
   processing,
   busy,
   Picture,
+  originalUrl,
 }) {
   const [error, report] = useState("");
   const id = useId();
@@ -149,16 +179,16 @@ export default function AdminImage({
               onChange={choose}
             />
           </label>
-          {url && (
+          {url && url !== originalUrl && (
             <button
               type="button"
               onClick={() => {
                 report("");
-                change("");
+                change(originalUrl || "");
               }}
             >
               <Trash2 size={16} />
-              Supprimer l’image
+              {originalUrl ? "Rétablir l’image actuelle" : "Supprimer l’image"}
             </button>
           )}
           <small>
@@ -178,6 +208,9 @@ export default function AdminImage({
               }}
             />
           </label>
+          {originalUrl && !url.trim() && (
+            <small>L’image actuelle sera conservée.</small>
+          )}
         </div>
       </div>
       {error && <p role="alert">{error}</p>}

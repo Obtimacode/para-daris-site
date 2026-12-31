@@ -11,7 +11,6 @@ import {
   doc,
   getDocFromServer,
   setDoc,
-  updateDoc,
   deleteDoc,
   runTransaction,
   serverTimestamp,
@@ -30,7 +29,11 @@ import { auth, db } from "./lib/firebase";
 import { categories, pricing } from "./data/products";
 import { productCollection, backup, readProducts } from "./catalog";
 import "./admin.css";
-import AdminImage, { inlineImage, fitsDocument } from "./AdminImage";
+import AdminImage, {
+  inlineImage,
+  fitsDocument,
+  prepareImage,
+} from "./AdminImage";
 
 const marker = doc(db, "catalogMeta", "productsImport");
 const dh = (n) =>
@@ -65,7 +68,7 @@ function dashboardImage(product) {
     : url;
 }
 
-function Picture({ url, onUnavailable, loading = "lazy" }) {
+function Picture({ url, onUnavailable, loading = "eager" }) {
   const [failed, fail] = useState("");
   return validUrl(url) && failed !== url ? (
     <img
@@ -182,7 +185,8 @@ function priceNumber(value) {
 function Editor({ product, onCancel, run, busy }) {
   const [working, processing] = useState(false);
   const [saveError, setSaveError] = useState("");
-  const [url, setUrl] = useState(product.images?.[0] || "");
+  const originalUrl = product.images?.[0]?.trim() || "";
+  const [url, setUrl] = useState(originalUrl);
   const [regular, setRegular] = useState(product.regularPrice ?? "");
   const [sale, setSale] = useState(product.salePrice ?? "");
   const original = product.categories?.[0]?.split(" > ")[0];
@@ -217,7 +221,8 @@ function Editor({ product, onCancel, run, busy }) {
   }, [saveError]);
   const editing = product.id != null;
   const newRef = useRef(null);
-  const invalidUrl = !validUrl(url.trim());
+  const selectedUrl = url.trim() || originalUrl;
+  const invalidUrl = !validUrl(selectedUrl);
   function save(e) {
     e.preventDefault();
     if (busy) return;
@@ -251,19 +256,62 @@ function Editor({ product, onCancel, run, busy }) {
           shortDescription: data.desc.trim(),
           regularPrice,
           salePrice,
-          images: [url.trim(), ...(product.images?.slice(1) || [])],
           categories:
             original === data.category ? product.categories : [data.category],
         };
+        const replace = !editing || selectedUrl !== originalUrl;
+        // Existing WebP data URLs must pass the JPEG-only Firestore write rule.
+        const convert = selectedUrl.startsWith("data:image/webp;");
+        const image =
+          replace || convert ? await prepareImage(selectedUrl) : null;
+        if (image) row.images = [image, ...(product.images?.slice(1) || [])];
         if (!fitsDocument({ ...product, ...row })) {
           throw Error(
             "Fiche trop volumineuse. Réduisez la description ou choisissez une image plus légère.",
           );
         }
         await withDeadline(
-          editing ? updateDoc(ref, row) : setDoc(ref, row),
+          editing
+            ? runTransaction(db, async (tx) => {
+                const current = await tx.get(ref);
+                if (!current.exists()) throw Error("Produit introuvable.");
+                if (image) {
+                  const images = current.data().images || [];
+                  if (
+                    (images[0]?.trim() || "") !== originalUrl &&
+                    images[0] !== image
+                  ) {
+                    throw Error(
+                      "L’image a changé sur un autre appareil. Rechargez le produit.",
+                    );
+                  }
+                  const updated = {
+                    ...row,
+                    images: [image, ...images.slice(1)],
+                  };
+                  if (!fitsDocument({ ...current.data(), ...updated }))
+                    throw Error("Fiche trop volumineuse.");
+                  tx.update(ref, updated);
+                } else {
+                  tx.update(ref, row);
+                }
+              })
+            : setDoc(ref, row),
           "Confirmation en attente. Vérifiez votre connexion. Firestore peut encore enregistrer le produit.",
         );
+        const saved = await withDeadline(
+          getDocFromServer(ref),
+          "Enregistrement à vérifier. Rechargez le produit.",
+        );
+        if (
+          saved.metadata.hasPendingWrites ||
+          !saved.exists() ||
+          (image && saved.data().images?.[0] !== image)
+        )
+          throw Error(
+            "Image non confirmée par le serveur. Rechargez le produit.",
+          );
+        return { ...saved.data(), id: row.id };
       } catch (error) {
         const hint =
           error.code === "permission-denied" && inlineImage(url.trim())
@@ -303,6 +351,7 @@ function Editor({ product, onCancel, run, busy }) {
       </label>
       <AdminImage
         url={url}
+        originalUrl={originalUrl}
         working={working}
         processing={processing}
         busy={busy}
@@ -397,6 +446,7 @@ function Dashboard({ user }) {
       "Le catalogue ne répond pas. Vérifiez votre connexion et actualisez.",
     );
     setDone(flag.exists());
+    setMissingImages(new Map());
     setRows(data);
   }
   async function run(fn, message) {
@@ -405,9 +455,17 @@ function Dashboard({ user }) {
     setNotice("");
     try {
       if (fn) {
-        await fn();
+        const saved = await fn();
         edit(null);
         setNotice(message);
+        if (saved?.id != null) {
+          setRows((previous) =>
+            [...previous.filter((p) => p.id !== saved.id), saved].sort((a, b) =>
+              String(a.id).localeCompare(String(b.id), "en", { numeric: true }),
+            ),
+          );
+          return;
+        }
       }
       await load();
     } catch (e) {
