@@ -14,7 +14,7 @@ import Detail, { productId, productLink } from "./Detail";
 import { Snow, Corners, Holiday } from "./Noel";
 import { Atelier, Services, Benefits } from "./Atelier";
 import { Eye, Check, MapPin } from "lucide-react";
-import { categories, makeCatalog } from "./data/products";
+import { categories, categoryLabel, makeCatalog } from "./data/products";
 import { loadShop } from "./catalog";
 import {
   Truck,
@@ -43,6 +43,29 @@ import {
 const money = (n) =>
   n.toLocaleString("fr-MA", { maximumFractionDigits: 2 }) + " DH";
 const wa = "https://wa.me/212633137906";
+const priorityNavCategories = [
+  ["Soins du corps", "Soin du corps"],
+  ["Soins du visage", "Soins du visage"],
+  ["Soins des cheveux", "Soin des cheveux"],
+  ["Soin des ongles", "Soin des ongles"],
+];
+const navLinks = [
+  ["home", "Accueil"],
+  ["all", "Tous les produits"],
+  ...priorityNavCategories.map(([category, label]) => [categories.indexOf(category), label]),
+  ...categories.flatMap((category, index) =>
+    priorityNavCategories.some(([priority]) => priority === category)
+      ? []
+      : [[index, categoryLabel(category)]],
+  ),
+  ["sale", "Promos"],
+];
+
+const categoryCoverFiles = {
+  "Chaussures médicales": "chaussures-medicales.jpg",
+  "Matériel orthopédique": "materiel-orthopedique.jpg",
+};
+
 function CategoryImage({ images }) {
   const [index, setIndex] = useState(0);
   const image = images[index];
@@ -624,9 +647,11 @@ function App({ catalog }) {
             >
               <img src={p.image} loading="lazy" alt={p.name} />
               <small>
-                {cat !== "all" && p.filterIds.includes(cat)
-                  ? filters[cat].split(" > ")[0]
-                  : p.group}
+                {categoryLabel(
+                  cat !== "all" && p.filterIds.includes(cat)
+                    ? filters[cat].split(" > ")[0]
+                    : p.group,
+                )}
               </small>
               <h3>{p.name}</h3>
             </a>
@@ -668,20 +693,19 @@ function App({ catalog }) {
   }
   const links = (
     <div className="wrap">
-      {["Accueil", "Tous les produits", ...categories, "Promos"].map((t, i) => {
-        let to = ["home", "all", ...categories.keys(), "sale"][i];
+      {navLinks.map(([to, label]) => {
         return (
           <button
-            key={t}
+            key={to}
             className={[
               (cat === "all" ? page : cat) === to && "active",
               to === "sale" && "nav-promo",
             ].filter(Boolean).join(" ")}
             onClick={() => go(to)}
           >
-            {i === 1 && <LayoutGrid size={17} />}
+            {to === "all" && <LayoutGrid size={17} />}
             {to === "sale" && <Tags size={18} />}
-            {t}
+            {label}
           </button>
         );
       })}
@@ -873,10 +897,20 @@ function App({ catalog }) {
               {categories.map((name, i) => (
                 <button key={name} onClick={() => go(i)}>
                   <span>
-                    {name}
+                    {categoryLabel(name)}
                     <ArrowRight size={19} />
                   </span>
-                  <CategoryImage images={categoryImages[i]} />
+                  <CategoryImage
+                    images={
+                      categoryCoverFiles[name]
+                        ? [
+                            import.meta.env.BASE_URL +
+                              "images/categories/" + categoryCoverFiles[name],
+                            ...categoryImages[i],
+                          ]
+                        : categoryImages[i]
+                    }
+                  />
                 </button>
               ))}
             </div>
@@ -931,7 +965,7 @@ function App({ catalog }) {
                 <option value="all">Toutes les catégories</option>
                 {filters.map((c, i) => (
                   <option key={c} value={i}>
-                    {c}
+                    {categoryLabel(c)}
                   </option>
                 ))}
               </select>
@@ -1118,7 +1152,7 @@ function App({ catalog }) {
             <div className="details">
               <img src={panel.image} alt={panel.name} />
               <div>
-                <small>{panel.categories.join(" · ")}</small>
+                <small>{panel.categories.map(categoryLabel).join(" · ")}</small>
                 <h2>{panel.name}</h2>
                 <Price p={panel} />
                 <p>{panel.desc}</p>

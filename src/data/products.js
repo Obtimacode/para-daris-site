@@ -12,6 +12,9 @@ export const categories = [
   "Soins du corps",
   "Le maquillage",
 ];
+export const categoryLabel = (path) =>
+  path.replace(/^Le maquillage(?= > |$)/, "Maquillage");
+
 function plainText(value) {
   return value
     .replace(/<[^>]*>/g, " ")

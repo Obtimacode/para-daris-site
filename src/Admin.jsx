@@ -26,7 +26,7 @@ import {
   LockKeyhole,
 } from "lucide-react";
 import { auth, db } from "./lib/firebase";
-import { categories, pricing } from "./data/products";
+import { categories, categoryLabel, pricing } from "./data/products";
 import { productCollection, backup, readProducts } from "./catalog";
 import "./admin.css";
 import AdminImage, {
@@ -345,7 +345,9 @@ function Editor({ product, onCancel, run, busy }) {
             Choisir une catégorie
           </option>
           {categories.map((c) => (
-            <option key={c}>{c}</option>
+            <option key={c} value={c}>
+              {categoryLabel(c)}
+            </option>
           ))}
         </select>
       </label>
@@ -601,7 +603,7 @@ function Dashboard({ user }) {
                     onUnavailable={(url) => markImageMissing(p.id, url)}
                   />
                   <div>
-                    <small>{p.categories.join(" · ")}</small>
+                    <small>{p.categories.map(categoryLabel).join(" · ")}</small>
                     <h3>{p.name}</h3>
                   </div>
                   <Amount {...p} />

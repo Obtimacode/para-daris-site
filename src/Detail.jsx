@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import "./detail.css";
 import { DeliveryRates } from "./Delivery";
+import { categoryLabel } from "./data/products";
 
 export function productId() {
   return new URLSearchParams(location.search).get("product");
@@ -103,7 +104,7 @@ export default function Detail({
           )}
         </div>
         <div className="detail-copy">
-          <small>{p.categories.join(" · ")}</small>
+          <small>{p.categories.map(categoryLabel).join(" · ")}</small>
           <h1 tabIndex={-1}>{p.name}</h1>
           <Price p={p} />
           <div className="detail-availability">
